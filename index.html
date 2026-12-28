@@ -6,16 +6,16 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0f1410">
+<meta name="theme-color" content="#251a38">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <meta property="og:title" content="dpi Pool Klassement 🎱">
 <meta property="og:description" content="Bekijk het live ELO-klassement van de dpi pooltafel. Wie staat er bovenaan?">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%2315171a'/><circle cx='50' cy='42' r='26' fill='white'/><circle cx='50' cy='42' r='13' fill='%2315171a'/><text x='50' y='47' text-anchor='middle' font-size='13' font-weight='700' fill='white' font-family='system-ui,sans-serif'>8</text></svg>">
 <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%2315171a'/><circle cx='50' cy='42' r='26' fill='white'/><circle cx='50' cy='42' r='13' fill='%2315171a'/><text x='50' y='47' text-anchor='middle' font-size='13' font-weight='700' fill='white' font-family='system-ui,sans-serif'>8</text></svg>">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><rect width='180' height='180' rx='40' fill='%232a1a3e'/><circle cx='90' cy='85' r='46' fill='white'/><circle cx='90' cy='85' r='23' fill='%2315171a'/><text x='90' y='93' text-anchor='middle' font-size='22' font-weight='700' fill='white' font-family='system-ui,sans-serif'>8</text><text x='90' y='152' text-anchor='middle' font-size='14' font-weight='600' fill='rgba(245,241,236,0.7)' font-family='system-ui,sans-serif'>dpi Pool</text></svg>">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="dpi Pool">
 <title>dpi Pool Klassement 🎱</title>
 <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%232a1a3e'/><circle cx='50' cy='50' r='28' fill='white'/><circle cx='50' cy='50' r='14' fill='%2315171a'/><text x='50' y='56' text-anchor='middle' font-size='14' font-weight='700' fill='white' font-family='sans-serif'>8</text></svg>">
@@ -23,7 +23,7 @@
 const SUPABASE_URL = 'https://zbjnuntzsfakawrsahkl.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_gz42ihuz2TFp9b-G5HA1Sw_V-nwCKX3';
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 // Browser & context detectie — uitgevoerd vóór alles
@@ -121,10 +121,49 @@ body{margin:0;padding:0;overflow:hidden;background:#2a1a3e;font-family:'Inter',-
 .tnum{font-variant-numeric:tabular-nums}
 
 /* Loading + config */
-#loading{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;gap:18px}
-#loading p{color:rgba(255,255,255,.6);font-size:13px;margin:0;text-align:center;padding:0 20px;letter-spacing:.01em}
-.spin{width:28px;height:28px;border:2px solid rgba(255,255,255,.18);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
+#loading{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(12px,4vh,30px);color:white;background:radial-gradient(ellipse at 50% 46%,#413055 0%,#251a38 62%,#1d142c 100%);text-align:center}
+#loading .load-brand{font-size:24px;letter-spacing:-.05em;line-height:1;font-weight:700}
+.load-brand span{color:#ff995f}
+#loading p{margin:0;padding:0 20px;font-size:14px;letter-spacing:.01em;color:#e3deea;max-width:36em;overflow-wrap:anywhere}
+.load-table{display:block;width:min(83vw,365px,100vh);height:auto;flex-shrink:0;border-radius:6% / 12%;box-shadow:0 6px 0 #140e21,0 17px 30px #130c2066}
+#loading button{display:none;border:none;background:#ffab79;padding:14px 22px;color:#251a38;border-radius:14px;font:inherit;font-weight:600;cursor:pointer}
+#loading.failed button{display:block}
+#loading.failed .load-table{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .load-table .shaft{animation:strokeCue 2.4s ease-in-out infinite}
+ .load-table .white-shot{animation:rollWhite 2.4s linear infinite}
+ .load-table .eight-shot{animation:potEight 2.4s linear infinite}
+ .load-table .number-roll{animation:rollNumber 2.4s linear infinite}
+ .load-table .target-ring{animation:pocketRing 2.4s ease-out infinite}
+}
+@keyframes strokeCue{
+ 0%,100%{transform:translateX(-5px)}
+ 10%{transform:translateX(-27px);animation-timing-function:ease-in}
+ 15%{transform:translateX(0)}
+ 24%{transform:translateX(14px)}
+ 49%,80%{transform:translateX(-125px)}
+}
+/* Contact at 36%. The ball centres are then one diameter apart. */
+@keyframes rollWhite{
+ 0%,15%{transform:translate(0,0)}
+ 36%{transform:translate(114.15px,-51.89px);animation-timing-function:ease-out}
+ 55%,75%{transform:translate(105px,-47.73px);opacity:1}
+ 83%{transform:translate(105px,-47.73px);opacity:0}
+ 84%{transform:translate(0,0);opacity:0}
+ 97%,100%{transform:translate(0,0);opacity:1}
+}
+@keyframes potEight{
+ 0%,36%{transform:translate(0,0) scale(1)}
+ 62%{transform:translate(124px,-56.36px) scale(1);opacity:1}
+ 69%,83%{transform:translate(132px,-60px) scale(.25);opacity:0}
+ 84%{transform:translate(0,0) scale(1);opacity:0}
+ 97%,100%{transform:translate(0,0) scale(1);opacity:1}
+}
+@keyframes rollNumber{0%,36%{transform:rotate(0)}65%,100%{transform:rotate(-360deg)}}
+@keyframes pocketRing{0%,62%,84%,100%{opacity:0;transform:scale(.8)}66%{opacity:1;transform:scale(1)}82%{opacity:0;transform:scale(1.7)}}
+.wr .wb{min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;overflow-wrap:anywhere}
+.winner-mark{display:grid;place-items:center;flex:none;width:19px;height:19px;border-radius:50%;background:#ffab79}
+.winner-mark:after{content:"";width:5px;height:9px;border:solid #251a38;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
 #cfg{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--ink);align-items:center;justify-content:center;z-index:998;padding:24px}
 #cfg .box{background:white;border-radius:var(--r-lg);padding:24px;max-width:360px;text-align:center}
 
@@ -525,10 +564,170 @@ html.is-ios .cnt {
 .pijler-expand-header{display:flex;align-items:center;gap:10px}
 .pijler-players{margin-top:10px;border-top:1px solid var(--line-2);padding-top:10px}
 
+
+/* 2027 refresh — dpi club interface */
+:root{--bg:#f4f2f7;--surface:#fff;--surface-2:#f8f6fa;--line:#e4e0ea;--line-2:#ebe8f0;--ink:#251a38;--ink-2:#493e59;--mute:#71677e;--faint:#a19aaa;--felt:#e85d1a;--felt-d:#bb4512;--felt-l:#fff0e6;--pos:#21764d;--pos-l:#e8f5ed;--neg:#af3e42;--neg-l:#fceced;--r:15px;--r-sm:9px;--r-lg:20px}
+body,#app{background:var(--bg)}
+.top{background:#251a38;border-color:#251a38;padding-left:clamp(16px,4vw,48px);padding-right:clamp(16px,4vw,48px);gap:10px;align-items:center;padding-bottom:0}
+.top h1{font-size:21px;font-weight:700;letter-spacing:-.08em;line-height:1}.brand-space{color:#ff9158;margin-left:4px;letter-spacing:-.06em}.top h1 .dim{font-size:11px;letter-spacing:0;margin-left:7px}.eight{width:29px;height:29px}.top-ct{font-size:12px;color:#ddd4eb}#ctx-badge{display:none!important}
+.cnt{background:var(--bg);background-image:none;padding:22px max(16px,calc((100vw - 1060px)/2)) 32px}
+.card,.ki,.pi,.sb,.sh,.kcols,.history-card{border-color:var(--line)}
+.card,.history-card,.kcols,.sb,.sh{box-shadow:0 2px 6px rgba(37,26,56,.035)}
+.lbl,.plbl{font-size:12px;color:var(--mute);font-weight:600;letter-spacing:0}
+.ki.r1{background:#fffaf4;border-left:4px solid #e85d1a;padding-left:10px}.ki.r2,.ki.r3{background:var(--surface)}.ki:hover,.pi:hover{background:#faf7fd}.ki:active,.pi:active{background:#f1edf6}
+.k-slider{border:1px solid var(--line);background:#eae5f0;padding:4px;border-radius:13px;justify-content:stretch}.k-tab{flex:1;padding:10px 12px;border-radius:9px;font-size:13px}.k-tab.active{color:var(--ink)}
+.nav{box-shadow:0 -4px 20px #251a380b}.nb{font-size:11px}.nb.a{color:var(--felt-d);font-weight:700}.nb.a:before{content:'';position:absolute;top:0;width:28px;height:3px;background:var(--felt);border-radius:0 0 3px 3px}.fab{border-radius:17px;width:44px;height:44px}.nc{flex-basis:76px}.fl{margin-top:3px}
+.btn,.obtn,.dbtn,.back,button,select{touch-action:manipulation}.btn-dark{color:white;background:var(--felt-d)}.back{color:var(--ink);font-weight:650;font-size:14px;min-height:44px}.league-hero{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#251a38;color:#fff;border-radius:20px;padding:24px;margin-bottom:20px;position:relative;overflow:hidden}.league-hero:after{content:'';position:absolute;right:-33px;top:-60px;width:205px;height:205px;border:1px solid #ffffff16;border-radius:100%;box-shadow:0 0 0 22px #ffffff08,0 0 0 44px #ffffff05;pointer-events:none}.league-hero h2{margin:0 0 6px;font-size:clamp(24px,4vw,36px);letter-spacing:-.06em;line-height:1.04}.league-hero p{margin:0;color:#d9d0e6;font-size:13px;line-height:1.4}.league-count{position:relative;z-index:1;text-align:right;flex-shrink:0}.league-count strong{display:block;color:#ff965e;font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:-.045em}.league-count span{color:#ddd3e8;font-size:11px}
+.profile-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}.profile-main,.profile-side{min-width:0}.profile-side .div{display:none}.profile-identity{border-top:4px solid var(--felt);padding:16px!important;flex-wrap:wrap}.profile-identity .dbtn{margin-left:auto}.section-heading,.chart-title{font-size:14px;font-weight:700;margin:18px 0 8px;letter-spacing:-.015em}.chart-title{margin:0}.sg{gap:7px}.sb{border-radius:13px;padding:15px 4px;min-width:0}.profile-main .card{padding:18px!important}
+.history-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px}.history-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.history-head h2{font-size:19px;letter-spacing:-.045em;margin:0 0 5px;line-height:1.2}.history-head p{font-size:12px;color:var(--mute);margin:0}.history-year,.opponent-filter{display:flex;flex-direction:column;gap:5px;min-width:0}.history-year span,.opponent-filter span{font-size:11px;font-weight:600;color:var(--mute)}.history-year select,.opponent-filter select{border:1px solid var(--line);background-color:var(--surface-2);border-radius:10px;padding:8px 32px 8px 11px;min-height:44px;font-size:16px!important;width:100%;max-width:100%;color:var(--ink)}
+.season-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.season-grid>div{background:var(--surface-2);border-radius:10px;padding:11px 8px;min-width:0}.season-grid span{font-size:10px;color:var(--mute);display:block;font-weight:600;line-height:1.35}.season-grid strong{font-size:22px;display:block;margin-top:5px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.positive{color:var(--pos)!important}.negative{color:var(--neg)!important}.season-form{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:12px;font-weight:600;color:var(--pos)}.win-track{height:7px;flex:1;background:var(--neg-l);border-radius:10px;overflow:hidden}.win-track i{height:100%;display:block;background:var(--pos);border-radius:10px}.history-note{font-size:12px;line-height:1.5;color:var(--mute);background:var(--surface-2);padding:10px;border-radius:8px;margin:12px 0 0}
+.history-filters{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:12px}.result-tabs{display:flex;gap:3px;border:1px solid var(--line);background:var(--surface-2);border-radius:11px;padding:3px;flex:1;min-width:220px}.result-tabs button{font:600 12px Inter,sans-serif;color:var(--mute);flex:1;min-height:38px;border:0;border-radius:8px;background:transparent;cursor:pointer;padding:7px 8px}.result-tabs button.selected{background:var(--ink);color:#fff}.opponent-filter{flex:1;min-width:150px}.history-month{font-size:12px;color:var(--mute);font-weight:650;text-transform:capitalize;margin:16px -18px 0;padding:9px 18px;background:var(--surface-2);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}.history-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line-2);min-width:0}.match-letter{width:34px;height:34px;display:grid;place-items:center;flex-shrink:0;border-radius:10px;font-size:13px;font-weight:700}.match-letter.win{background:var(--pos-l);color:var(--pos)}.match-letter.loss{background:var(--neg-l);color:var(--neg)}.match-info{flex:1;min-width:0}.match-info>span,.match-outcome small{display:block;font-size:11px;color:var(--mute);margin-top:4px;line-height:1.3}.opponent-link{border:0;background:none;color:var(--ink);font:650 14px Inter,sans-serif;padding:0;text-align:left;cursor:pointer;max-width:100%;overflow-wrap:anywhere}.opponent-link:hover{text-decoration:underline}.match-outcome{flex-shrink:0;text-align:right;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}.match-outcome small{font-weight:400}.history-pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:16px;color:var(--mute);font-size:12px}.history-pagination>div{display:flex;align-items:center;gap:10px}.history-pagination button{border:1px solid var(--line);border-radius:10px;background:var(--surface);height:42px;width:42px;color:var(--ink);font-size:24px;cursor:pointer}.history-pagination button:disabled{opacity:.35;cursor:default}button:focus-visible,select:focus-visible{outline:2px solid var(--felt);outline-offset:2px}
+.jump-history{display:flex;width:100%;justify-content:space-between;align-items:center;padding:11px 14px;min-height:44px;background:white;border:1px solid var(--line);border-radius:11px;color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer;margin-bottom:12px}
+@media(min-width:850px){.jump-history{display:none}.top{height:64px;min-height:64px;order:0}.nav{order:1;height:58px;min-height:58px;padding:0 max(16px,calc((100vw - 1060px)/2));box-shadow:none}.cnt{order:2;padding-top:28px}.nav .nb{flex-direction:row;gap:8px;font-size:13px}.nb.a:before{top:auto;bottom:0;width:40px;border-radius:3px 3px 0 0}.nc{flex:1;flex-direction:row;gap:8px}.fl{font-size:13px;margin:0}.fab{width:36px;height:36px;border-radius:12px}.profile-layout{grid-template-columns:minmax(285px,.8fr) minmax(0,1.4fr);gap:24px}.sh-grid{grid-template-columns:repeat(4,1fr)}.profile-side{position:sticky;top:0}.profile-identity .dbtn{font-size:11px}.league-hero{padding:30px 32px}.league-count strong{font-size:36px}}
+@media(max-width:420px){.top h1 .dim{display:none}.top-ct{font-size:11px}.cnt{padding:16px 12px 28px}.league-hero{padding:20px 16px}.league-hero p{font-size:12px}.profile-identity{gap:10px!important}.history-card{padding:14px}.history-month{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}.history-head h2{font-size:17px}.season-grid{gap:5px}.season-grid>div{padding:10px 6px}.season-grid strong{font-size:20px}.season-grid span{font-size:10px}.history-year{max-width:120px}.history-row{gap:9px}.history-filters{gap:9px}.history-pagination{gap:5px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.rename-link{display:block;border:0;background:transparent;color:var(--felt-d);font:600 12px Inter,sans-serif;padding:7px 0;cursor:pointer;text-align:left}.rename-link:hover{text-decoration:underline}.rename-card label{display:block;font-size:12px;font-weight:650;margin-bottom:8px;color:var(--ink)}.rename-card input{width:100%;border:1px solid var(--line);border-radius:10px;font:inherit;color:var(--ink);background:var(--surface-2)}.rename-actions{display:flex;gap:8px;margin-top:12px}.rename-actions button{flex:1}.save-notice{margin:0 0 12px;color:var(--mute);font-size:12px;line-height:1.45;text-align:center}.obtn:disabled,.ubtn:disabled,button:disabled{cursor:default;opacity:.5}
+.season-switch{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:16px;flex-wrap:wrap}.season-switch label{font-size:13px;font-weight:650}.season-switch select{flex:1;min-width:120px;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;color:var(--ink)}.season-status{font-size:11px;font-weight:650;padding:7px 10px;border-radius:20px;white-space:nowrap}.season-status.live{background:var(--pos-l);color:var(--pos)}.season-status.closed{background:#e8e3ee;color:var(--ink)}.season-rating{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--mute)}.season-rating strong{font-size:21px;color:var(--ink);font-variant-numeric:tabular-nums}.season-switch+.history-note{margin-top:-4px;margin-bottom:16px}
+.rank-hero-main{min-width:0;position:relative;z-index:1}.rank-hero h2{display:flex;align-items:center;flex-wrap:wrap;column-gap:9px;row-gap:2px;line-height:1.04}.hero-year{position:relative;display:inline-flex;align-items:center;color:#ff965e;max-width:100%;flex-shrink:0}.hero-year select{font-family:inherit!important;font-size:inherit!important;font-weight:inherit;line-height:1.04;letter-spacing:inherit;color:inherit;background:transparent!important;appearance:none;-webkit-appearance:none;border:0;border-bottom:1px solid #ff965e90;border-radius:0;padding:0 25px 3px 0!important;min-height:44px;min-width:0;width:auto;cursor:pointer;outline-offset:3px}.hero-year select:focus-visible{outline:2px solid #ff965e}.hero-year select option{background:#251a38;color:#fff;font-size:16px;letter-spacing:0}.hero-year svg{position:absolute;right:1px;top:50%;transform:translateY(-50%);width:19px;height:19px;pointer-events:none}.rank-hero+.history-note{margin-top:-7px;margin-bottom:16px}@media(max-width:420px){.rank-hero{gap:9px}.rank-hero h2{font-size:clamp(20px,5.3vw,25px);column-gap:7px}.hero-year select{padding-right:20px!important}.hero-year svg{width:15px;height:15px}.rank-hero .league-count strong{font-size:23px}.rank-hero .league-count span{font-size:10px}}
+/* Pool break and tab transitions */
+.break-shot{position:relative;flex:0 0 144px;height:76px;margin-left:auto;margin-right:clamp(12px,4vw,70px);pointer-events:none}
+.break-shot i{position:absolute;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;box-shadow:inset -4px -6px 9px #0a031851,0 6px 9px #10071f70;background:radial-gradient(circle at 32% 20%,#fff 0%,#fff8e9 36%,#ddd8d2 92%)}
+.break-shot .cue-ball{top:21px;left:2px}
+.break-shot .black-ball{top:-1px;left:72px;background:radial-gradient(circle at 30% 16%,#77737f 0,#292535 28%,#08070c 78%);border:1px solid #ffffff26;rotate:18deg}
+.black-ball:after{content:'8';display:grid;place-items:center;background:#fff9f1;color:#181225;border-radius:50%;width:17px;height:17px;font:800 13px/1 Arial,sans-serif}
+.break-shot .stripe-ball{top:51px;left:93px;background:radial-gradient(circle at 33% 21%,#ffffffb0,transparent 34%),linear-gradient(white 21%,#fb712e 22% 78%,white 79%);rotate:-25deg}
+.break-shot i:before{content:'';position:absolute;top:3px;left:7px;width:10px;height:4px;background:#ffffffa8;rotate:-22deg;border-radius:50%}
+.duel-bar{flex:1;height:7px;border-radius:5px;display:flex;overflow:hidden;transform-origin:left center}
+.duel-name{max-width:33%;overflow-wrap:anywhere;font-size:12px;font-weight:600}
+.duel>div:first-child>div,.sh-grid>.sh{min-width:0;overflow-wrap:anywhere}
+.duel select{max-width:100%}.win-track i{transform-origin:left center}
+.rank-hero .hero-year select{font:inherit!important;letter-spacing:inherit!important;line-height:1.15!important;padding-bottom:0!important}
+/* Keep the break separate from the season picker, even on a narrow phone. */
+.break-shot{z-index:1}
+.break-shot .cue-ball{left:24px}
+.break-shot .black-ball{left:88px;rotate:none}
+.break-shot .stripe-ball{left:100px;rotate:none;background:radial-gradient(circle at 33% 21%,#ffffffb0,transparent 34%),linear-gradient(155deg,#fff 21%,#fb712e 22% 78%,#fff 79%)}
+.break-shot .black-ball:after{transform:rotate(18deg)}
+@media(max-width:680px){
+  .league-hero.rank-hero{
+    --shot-width:110px;--shot-scale:.76;
+    display:grid;grid-template-columns:minmax(0,1fr) var(--shot-width);
+    grid-template-rows:auto auto;gap:4px 6px;padding:15px 16px 17px;
+  }
+  .rank-hero-main{grid-column:1;grid-row:1}
+  .rank-hero .league-count{grid-column:1;grid-row:2;display:flex;align-items:baseline;gap:4px;text-align:left}
+  .rank-hero .league-count strong,.rank-hero .league-count span,.rank-hero-main p{font-size:13px;line-height:1.35}
+  .rank-hero .league-count strong{font-weight:700}
+  .rank-hero h2{margin-bottom:3px;column-gap:7px;font-size:clamp(20px,5.4vw,27px)}
+  .rank-hero .hero-year select{min-height:44px;padding-right:20px!important}
+  .rank-hero .hero-year svg{width:16px;height:16px}
+  .rank-hero .break-shot{
+    grid-column:2;grid-row:1/3;align-self:center;justify-self:end;
+    width:144px;height:76px;margin:0;transform-origin:right center;transform:scale(var(--shot-scale));
+  }
+  .rank-hero:after{width:145px;height:145px;right:-15px;top:-21px}
+}
+@media(min-width:450px) and (max-width:680px){
+  .league-hero.rank-hero{--shot-width:132px;--shot-scale:.91;padding:16px 22px 18px}
+}
+@media(max-width:375px){
+  .league-hero.rank-hero{--shot-width:88px;--shot-scale:.61;padding:13px 12px 15px;column-gap:3px}
+  .rank-hero h2{font-size:19px;column-gap:5px}
+}
+@media(max-width:335px){
+  .league-hero.rank-hero{--shot-width:74px;--shot-scale:.51}
+  .rank-hero h2{font-size:18px}
+}
+.cw{overflow-wrap:anywhere}
+.cw .cx{min-width:0}
+.cw .cx>div{max-width:100%}
+.pocket-box{width:100%;margin:0 0 14px;padding:15px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);text-align:left}
+.pocket-box .pocket-question{margin:0 auto 13px;font-size:15px;color:var(--ink);font-weight:600;line-height:1.42;max-width:45ch;text-align:center;text-wrap:balance}
+.pocket-answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.pocket-choice{position:relative;cursor:pointer;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);border-radius:11px;min-height:66px;padding:10px 4px;display:grid;align-content:center;justify-items:center;gap:4px;font:inherit;transition:background .16s ease,color .16s ease}
+.pocket-choice strong{font-size:16px;line-height:1.2}
+.pocket-choice small{font-size:12px;line-height:1.25}
+.pocket-choice[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pocket-choice[aria-pressed=true]:after{content:"";position:absolute;top:11px;right:13px;width:5px;height:10px;border:solid #ffab7b;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pocket-choice:active:not(:disabled){transform:scale(.98)}
+.pocket-choice[aria-pressed=true]:disabled{opacity:.9}
+@media(max-width:360px){.pocket-box{padding:12px 9px}.pocket-choice small{font-size:11px}.pocket-choice[aria-pressed=true]:after{right:9px}}
+#confetti-layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .nb:hover svg{transform:translateY(-2px)}
+ .hero-year:hover svg{transform:translateY(-38%)}
+ .ki:hover .ki-av-wrap{transform:scale(1.06)}
+ .fab:hover svg{transform:rotate(90deg)}
+ .ki-av-wrap,.fab svg,.nb svg,.hero-year svg{transition:transform .19s ease}
+ .card,.sh,.sb,.history-card,.pijler-expand,.pillar-card,#plist>.pi,.kcols>.ki,.kcols>.pi{
+   transition:box-shadow .2s ease,translate .2s ease,background-color .15s ease;
+ }
+ .card:hover,.sh:hover,.sb:hover,.history-card:hover,.pijler-expand:hover,.pillar-card:hover,#plist>.pi:hover{
+   box-shadow:0 10px 24px -8px #251a382b,0 3px 6px #251a3808;
+   translate:0 -3px;
+ }
+ .kcols>.ki:hover,.kcols>.pi:hover{
+   position:relative;z-index:1;translate:0 -1px;box-shadow:0 5px 13px #251a3818;
+ }
+}
+@media (hover:none) and (prefers-reduced-motion:no-preference){
+ .ki,.pi,.pijler-expand,.pillar-card,.jump-history{transition:scale .14s ease,box-shadow .14s ease}
+ .ki:active,.pi:active,.pijler-expand:active,.pillar-card:active,.jump-history:active{
+   scale:.986;box-shadow:inset 0 0 0 1px #e85d1a42;
+ }
+}
+
+@media(prefers-reduced-motion:reduce){.modal-box,.modal-overlay{animation:none!important}html.is-ios .cnt{scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
-<div id="loading"><div class="spin"></div><p>Verbinden met database...</p></div>
+<div id="loading">
+  <div class="load-brand">dpi <span>pool</span></div>
+  <svg class="load-table" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200">
+    <defs>
+      <linearGradient id="rail" x2="0" y2="1"><stop stop-color="#635273"/><stop offset=".18" stop-color="#382c49"/><stop offset="1" stop-color="#20182f"/></linearGradient>
+      <radialGradient id="felt" cy=".4" r=".72"><stop stop-color="#249e85"/><stop offset=".8" stop-color="#147460"/><stop offset="1" stop-color="#075247"/></radialGradient>
+      <radialGradient id="ivory" cx=".35" cy=".25" r=".8"><stop stop-color="#fff"/><stop offset=".65" stop-color="#f8f6ea"/><stop offset="1" stop-color="#b3b4b1"/></radialGradient>
+      <radialGradient id="onyx" cx=".34" cy=".24" r=".72"><stop stop-color="#5a526d"/><stop offset=".5" stop-color="#211d2b"/><stop offset="1" stop-color="#080710"/></radialGradient>
+      <clipPath id="table-frame"><rect width="400" height="200" rx="23"/></clipPath>
+    </defs>
+    <g clip-path="url(#table-frame)">
+      <rect x="1" y="1" width="398" height="198" rx="22" fill="url(#rail)" stroke="#786985" stroke-width="2"/>
+      <rect x="15" y="15" width="370" height="170" rx="8" fill="#115446" stroke="#181022" stroke-width="3"/>
+      <path d="M22 18H378L368 29H32ZM22 182V18L33 29V171ZM378 182V18L367 29V171Z" fill="#298e76"/>
+      <rect x="25" y="25" width="350" height="150" rx="7" fill="url(#felt)" stroke="#0a5347" stroke-width="3"/>
+      <path d="M112 27V173M112 106a25 25 0 0 1 0-50" fill="none" stroke="#d6ffef" opacity=".22" stroke-width="1.5"/>
+      <path d="M65 8h270M65 192h270M8 55v90M392 55v90" stroke="#ffcba4" stroke-width="3" stroke-linecap="round" stroke-dasharray=".1 44.9"/>
+      <g fill="#0d0b16" stroke="#121420" stroke-width="3">
+        <circle cx="20" cy="20" r="13"/><circle cx="200" cy="20" r="12"/><circle cx="380" cy="20" r="13"/>
+        <circle cx="20" cy="180" r="13"/><circle cx="200" cy="180" r="12"/><circle cx="380" cy="180" r="13"/>
+      </g>
+      <g transform="translate(380 20)"><circle class="target-ring" opacity="0" r="14" fill="none" stroke="#ffab79" stroke-width="2"/></g>
+      <g transform="translate(295 138)">
+        <ellipse cy="4" rx="13" ry="12" fill="#042a25" opacity=".42"/>
+        <circle r="12" fill="url(#ivory)"/>
+        <g transform="rotate(32)"><path d="M-9.75-7H9.75Q14.3 0 9.75 7H-9.75Q-14.3 0-9.75-7Z" fill="#f5762d"/><circle r="5.6" fill="#fffbed"/><text y="3" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="8" fill="#281927">13</text></g>
+      </g>
+      <g transform="translate(112 141.82) rotate(-24.44)">
+        <g class="shaft"><path d="M-155-5L-14-2.8V2.8L-155 5Z" fill="#f8cd94"/><path d="M-22-3H-14V3H-22Z" fill="#fff7e2"/><path d="M-14-3H-12V3H-14Z" fill="#67b6e6"/></g>
+      </g>
+      <g transform="translate(112 141.82)"><g class="white-shot">
+        <ellipse cy="4" rx="13" ry="12" fill="#042a25" opacity=".43"/>
+        <circle r="12" fill="url(#ivory)"/>
+      </g></g>
+      <g transform="translate(248 80)"><g class="eight-shot">
+        <ellipse cy="4" rx="13" ry="12" fill="#042a25" opacity=".43"/>
+        <circle r="12" fill="url(#onyx)"/>
+        <g class="number-roll"><circle r="7" fill="#fffaf4"/><text y="4" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="bold" fill="#15111d">8</text></g>
+        <ellipse cx="-5" cy="-8" rx="3.3" ry="1.2" fill="white" opacity=".53"/>
+      </g></g>
+    </g>
+  </svg>
+  <p role="status" aria-live="polite">Klassement laden…</p>
+  <button type="button" onclick="location.reload()">Opnieuw proberen</button>
+</div>
 <div id="cfg" style="display:none"><div class="box"><h2>⚙️ Configuratie</h2><p>Vul Supabase URL en key in bovenaan het bestand.</p></div></div>
 <div id="app" style="display:none">
   <div class="top">
@@ -537,7 +736,7 @@ html.is-ios .cnt {
       <circle cx="12" cy="12" r="6" fill="#fff"/>
       <text x="12" y="15.2" text-anchor="middle" font-size="7" font-weight="700" fill="#15171a" font-family="Inter, sans-serif">8</text>
     </svg>
-    <h1>dpi Pool <span class="dim">/ Klassement</span></h1>
+    <h1>dpi<span class="brand-space">pool</span><span class="dim"> / Competitie</span></h1>
     <span class="top-ct" id="ct"></span><span id="ctx-badge" style="font-size:9px;opacity:.35;color:rgba(245,241,236,.8);margin-left:4px"></span>
   </div>
   <div class="cnt" id="mc"></div>
@@ -575,39 +774,109 @@ html.is-ios .cnt {
 <div id="toast"></div>
 
 <script>
-var _sb=supabase,ELO0=1200,K=32,PWD='Hetistijdvooreennieuwestart';
+var ELO0=1200,K=32,PWD='Hetistijdvooreennieuwestart';
 var NAMES=["Anouk","Arjen","David","Dennis","Dorte","Elise","Femke","Ferry","Floortje","Fyodor","Gert Jan","Giovanni","Hans","Jacob","Jacques","Jasper d.","Jasper S.","Jelle","Jesse B.","Jesse v.","Jesse W.","Joram","Judith","Kirsten","Kitty","Koen","Laith","Laurens","Lizzy","Lotfy","Mara","Mark O.","Mark S.","Marvin","Max","Michel","Myrthe","Natasja","Nicholas","Niels d.","Niels H.","Ott","Pieter","Redginald","Roan","Robbert L.","Robbert v.","Roland","Rolf","Ruben","Ruurd","Sasha","Stan","Thijs","Ties","Tim","Tjalling","Tom","Veronique","Wesley","Wouter","Alexander","Allard","Dick","Douwe","Esm\u00e9e","Ileen","John","Kees","Kelly","Nick","Nicole","Philine","Saar","Sander","Yashica","Rob"];
 var db=null;
-var S={players:[],matches:[],queue:[],view:'k',kView:'overall',expandedPijler:null,selP:null,step:'form',pend:null,middenPocket:false,p1:null,p2:null,wid:null,srch:null,sq:'',h1:'',h2:'',qSrchQ:''};
+var S={players:[],matches:[],queue:[],view:'k',kView:'overall',expandedPijler:null,selP:null,step:'form',pend:null,middenPocket:false,p1:null,p2:null,wid:null,srch:null,sq:'',h1:'',h2:'',qSrchQ:'',histYear:'',histResult:'all',histOpponent:'all',histPage:1,saving:false,renameId:null,renameDraft:'',renaming:false,seasonYear:2026,rankYear:null,closedYears:[],archive:[]};
 
 // ── Helpers ──────────────────────────────────────────────────
 function uid(){return Math.random().toString(36).slice(2,9)}
 function ini(n){return(n||'').split(' ').filter(Boolean).slice(0,2).map(function(w){return w[0]||''}).join('').toUpperCase()}
 function sorted(){return S.players.slice().sort(function(a,b){return b.elo-a.elo})}
 function active(){return sorted().filter(function(p){return p.wins+p.losses>0})}
-function find(id){for(var i=0;i<S.players.length;i++){if(S.players[i].id===id)return S.players[i]}return null}
+var playersRef=null,playersById=new Map();
+function find(id){if(playersRef!==S.players){playersRef=S.players;playersById=new Map(S.players.map(function(p){return [String(p.id),p]}))}return playersById.get(String(id))||null}
 function getActiveQueue(){return S.queue.filter(function(q){return q.status==='wachtend'||q.status==='aan_de_beurt'})}
 // getPhoto moved above
-function weekDelta(pid){var w=Date.now()-7*24*60*60*1000;return S.matches.filter(function(m){return new Date(m.date)>=w&&(m.wid===pid||m.lid===pid)}).reduce(function(s,m){return m.wid===pid?s+m.d:s-m.d},0)}
+function weekDelta(pid,year){
+  year=year||S.seasonYear;
+  // Dutch New Year's midnight is 23:00 UTC on 31 December.
+  var end=year===S.seasonYear?Date.now()+1:Date.UTC(year,11,31,23);
+  var start=end-7*86400000;
+  return playerSeasonMatches(pid,year).reduce(function(sum,m){var t=matchTime(m);return sum+(t>=start&&t<end?signedDelta(m,pid):0)},0)
+}
 function arrow(pid){var d=weekDelta(pid);if(d>0)return'<span class="trend-up">&#9650; '+d+'</span>';if(d<0)return'<span class="trend-dn">&#9660; '+Math.abs(d)+'</span>';return''}
-function streak(pid){var ms=S.matches.filter(function(m){return m.wid===pid||m.lid===pid}).sort(function(a,b){return new Date(a.date)-new Date(b.date)});var mx=0,c=0;ms.forEach(function(m){if(m.wid===pid){c++;if(c>mx)mx=c}else c=0});return mx}
-function h2h(a,b){var ms=S.matches.filter(function(m){return(m.wid===a&&m.lid===b)||(m.wid===b&&m.lid===a)});return{t:ms.length,aw:ms.filter(function(m){return m.wid===a}).length,bw:ms.filter(function(m){return m.wid===b}).length,ms:ms.slice(0,5)}}
+function streak(pid,year){var ms=playerSeasonMatches(pid,year||S.seasonYear).slice().reverse();var mx=0,c=0;ms.forEach(function(m){if(m.wid===pid){c++;if(c>mx)mx=c}else c=0});return mx}
+function h2h(a,b,year){var ms=playerSeasonMatches(a,year||S.seasonYear).filter(function(m){return(m.wid===a&&m.lid===b)||(m.wid===b&&m.lid===a)});return{t:ms.length,aw:ms.filter(function(m){return m.wid===a}).length,bw:ms.filter(function(m){return m.wid===b}).length,ms:ms.slice(0,5)}}
 function toast(m){var t=document.getElementById('toast');t.innerHTML=m;t.style.opacity=1;setTimeout(function(){t.style.opacity=0},2800)}
 function hideLoad(){document.getElementById('loading').style.display='none';document.getElementById('app').style.display='flex'}
 
 // ── DB ───────────────────────────────────────────────────────
+function applySeasonInfo(info){
+  if(!info||!Number.isInteger(Number(info.year)))throw new Error('Seizoensinformatie ontbreekt');
+  var old=S.seasonYear;S.seasonYear=Number(info.year);S.closedYears=(info.years||[]).map(Number);S.archive=(info.archive||[]).map(function(x){return Object.assign({},x,{year:Number(x.year),id:String(x.id)})});
+  if(S.rankYear==null||S.rankYear===old||!S.closedYears.includes(S.rankYear))S.rankYear=S.seasonYear;
+  if(S.histYear===String(old)&&old!==S.seasonYear&&S.view!=='p')S.histYear=String(S.seasonYear);
+}
+// Build a fast, reusable index once per archive refresh. Tab changes never refetch
+// the database or reformat thousands of timestamps for each individual player.
+var matchIndex=null,matchRef=null,matchCount=-1,emptyMatches=[];
+var yearFormatter=new Intl.DateTimeFormat('nl-NL',{year:'numeric',timeZone:'Europe/Amsterdam'});
+var dayFormatter=new Intl.DateTimeFormat('nl-NL',{day:'numeric',month:'short',timeZone:'Europe/Amsterdam'});
+var dateTimeFormatter=new Intl.DateTimeFormat('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Amsterdam'});
+var monthFormatter=new Intl.DateTimeFormat('nl-NL',{month:'long',year:'numeric',timeZone:'Europe/Amsterdam'});
+var shortDayFormatter=new Intl.DateTimeFormat('nl-NL',{day:'2-digit',month:'short',timeZone:'Europe/Amsterdam'});
+var timeFormatter=new Intl.DateTimeFormat('nl-NL',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Amsterdam'});
+var matchYears=new WeakMap(),matchTimes=new WeakMap();
+function matchTime(m){if(!matchTimes.has(m))matchTimes.set(m,Date.parse(m.date));return matchTimes.get(m)}
+function pushIndex(map,key,m){var rows=map.get(key);if(!rows){rows=[];map.set(key,rows)}rows.push(m)}
+function indexedMatches(){
+  if(matchRef===S.matches&&matchCount===S.matches.length&&matchIndex)return matchIndex;
+  var byYear=new Map(),byPlayer=new Map(),byPlayerYear=new Map();
+  S.matches.forEach(function(m){
+    var y=matchYear(m);pushIndex(byYear,y,m);
+    pushIndex(byPlayer,String(m.wid),m);pushIndex(byPlayerYear,String(m.wid)+'|'+y,m);
+    if(m.lid!==m.wid){pushIndex(byPlayer,String(m.lid),m);pushIndex(byPlayerYear,String(m.lid)+'|'+y,m)}
+  });
+  matchRef=S.matches;matchCount=S.matches.length;matchIndex={byYear:byYear,byPlayer:byPlayer,byPlayerYear:byPlayerYear};return matchIndex;
+}
+function currentMatches(){return seasonMatches(S.seasonYear)}
+function seasonMatches(year){return indexedMatches().byYear.get(String(year))||emptyMatches}
+function playerSeasonMatches(pid,year){return indexedMatches().byPlayerYear.get(String(pid)+'|'+String(year))||emptyMatches}
+function archivedPlayers(year){return S.archive.filter(function(p){return p.year===Number(year)}).sort(function(a,b){return b.elo-a.elo||a.name.localeCompare(b.name,'nl')||a.id.localeCompare(b.id)})}
+function seasonPlayer(pid,year){return Number(year)===S.seasonYear?find(pid):S.archive.find(function(p){return p.year===Number(year)&&p.id===String(pid)})||null}
+function yearOptions(year){return [S.seasonYear].concat(S.closedYears.filter(function(y){return y!==S.seasonYear})).map(function(y){return '<option value="'+y+'"'+(Number(year)===y?' selected':'')+'>'+y+'</option>'}).join('')}
+function chooseRankYear(value){
+  var y=Number(value);
+  if(y!==S.seasonYear&&!S.closedYears.includes(y))return;
+  S.rankYear=y;S.expandedPijler=null;
+  render();
+  var picker=document.getElementById(S.view==='s'?'stats-season':'rank-season');
+  if(picker&&picker.focus)picker.focus({preventScroll:true});
+}
+function seasonHeading(stats,year,count){
+  var live=year===S.seasonYear;
+  var title=stats?'Statistieken':'Klassement',field=stats?'stats-season':'rank-season';
+  var status=live?'Lopend seizoen':stats?'Afgesloten seizoen':'Definitieve eindstand';
+  return '<div class="league-hero rank-hero"><div class="rank-hero-main"><h2>'+title+' <span class="hero-year"><select id="'+field+'" aria-label="Seizoen '+title.toLowerCase()+'" onchange="chooseRankYear(this.value)">'+yearOptions(year)+'</select><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></h2><p>'+status+'</p></div>'+
+    '<div class="break-shot" aria-hidden="true"><i class="cue-ball"></i><i class="black-ball"></i><i class="stripe-ball"></i></div>'+
+    '<div class="league-count"><strong>'+count+'</strong><span>'+(count===1?'wedstrijd':'wedstrijden')+'</span></div></div>';
+}
 async function dbLoad(){
+  var info=await db.rpc('dpi_season_info');
+  if(info.error)throw new Error(info.error.code==='PGRST202'?'Installeer eerst de SQL-seizoensupdate.':String(info.error.message||info.error));
+  applySeasonInfo(info.data);
   var r1=await db.from('players').select('*').order('elo',{ascending:false});
-  var r2=await db.from('matches').select('*').order('created_at',{ascending:false}).limit(200);
+  // Read the entire match archive in bounded pages (also works above Supabase's row cap).
+  var allMatches=[], offset=0, pageSize=500, seen=new Set(), total=null;
+  while(true){
+    var r2=await db.from('matches').select('*',offset===0?{count:'exact'}:{}).order('created_at',{ascending:false}).order('id',{ascending:false}).range(offset,offset+pageSize-1);
+    if(r2.error)throw new Error('matches: '+String(r2.error.message||r2.error));
+    if(offset===0&&typeof r2.count==='number')total=r2.count;
+    var page=r2.data||[];
+    if(!page.length)break;
+    page.forEach(function(m){if(!seen.has(m.id)){seen.add(m.id);allMatches.push(m)}});
+    offset+=page.length;
+    if(total!==null?offset>=total:page.length<pageSize)break;
+  }
   if(r1.error)throw new Error('players: '+String(r1.error.message||r1.error));
-  if(r2.error)throw new Error('matches: '+String(r2.error.message||r2.error));
-  S.players=(r1.data||[]).map(function(p){return{id:p.id,name:p.name,elo:p.elo,wins:p.wins,losses:p.losses,pijler:p.pijler||null}});
-  S.matches=(r2.data||[]).map(function(m){return{id:m.id,wid:m.winner_id,lid:m.loser_id,d:m.delta,date:m.created_at}});
+  S.players=(r1.data||[]).map(function(p){return{id:String(p.id),name:p.name,elo:p.elo,wins:p.wins,losses:p.losses,pijler:p.pijler||null}});
+  S.matches=allMatches.map(function(m){return{id:String(m.id),wid:String(m.winner_id),lid:String(m.loser_id),year:m.dpi_season_year==null?null:Number(m.dpi_season_year),d:Number(m.delta)||0,date:m.created_at,midden:!!m.midden_pocket,requestId:m.dpi_request_id||null,loserDelta:m.dpi_loser_delta==null?null:Number(m.dpi_loser_delta)}});
 }
 async function dbLoadQueue(){
   try{
     var r=await db.from('wachtrij').select('*').in('status',['wachtend','aan_de_beurt']).order('aangemaakt_op',{ascending:true});
-    S.queue=(r.data||[]);
+    S.queue=(r.data||[]).map(function(q){return Object.assign({},q,{speler_id:String(q.speler_id)})});
   }catch(e){S.queue=[];}
 }
 async function dbSeed(){
@@ -631,8 +900,20 @@ async function dbRemoveQueue(id){
 async function dbClearQueue(){
   try{await db.from('wachtrij').delete().in('status',['wachtend','aan_de_beurt'])}catch(e){}
 }
+var refreshTimer=null,liveRefreshRunning=false,refreshQueued=false;
+function scheduleCompetitionRefresh(){
+  refreshQueued=true;
+  clearTimeout(refreshTimer);refreshTimer=setTimeout(async function(){
+    if(liveRefreshRunning)return;
+    if(S.saving||S.renaming||S.renameId||S.step==='confirm'||S.srch){scheduleCompetitionRefresh();return;}
+    refreshQueued=false;liveRefreshRunning=true;
+    try{await dbLoad();if(!S.saving&&!S.renaming&&!S.renameId&&!S.srch&&S.step!=='confirm')render();else refreshQueued=true;}catch(e){}
+    finally{liveRefreshRunning=false;if(refreshQueued)scheduleCompetitionRefresh()}
+  },500);
+}
 function setupRealtime(){
   try{
+    db.channel('dpi-competition-live').on('postgres_changes',{event:'*',schema:'public',table:'matches'},scheduleCompetitionRefresh).on('postgres_changes',{event:'*',schema:'public',table:'players'},scheduleCompetitionRefresh).subscribe();
     db.channel('wachtrij-live').on('postgres_changes',{event:'*',schema:'public',table:'wachtrij'},function(){
       dbLoadQueue().then(function(){render()}).catch(function(){});
     }).subscribe();
@@ -641,19 +922,21 @@ function setupRealtime(){
 
 // ── Navigation ───────────────────────────────────────────────
 function go(v){
-  S.srch=null;S.sq='';S.view=v;S.selP=null;S.step='form';S.pend=null;
+  if(S.saving||S.renaming)return;
+  if(S.pend&&S.pend.attempted&&!discardPending())return;
+  S.renameId=null;S.srch=null;S.sq='';S.view=v;S.selP=null;S.step='form';S.pend=null;
   ['k','q','s','p'].forEach(function(x){var e=document.getElementById('n'+x);if(e){var c=e.className.replace(/\ba\b/g,'').trim();e.className=c+(x===v?' a':'')}});
   var f=document.getElementById('fab');if(f)f.style.background=v==='w'?'var(--gd)':'var(--g)';
-  render();
+  render();document.getElementById('mc').scrollTop=0;
 }
 
 // ── Player search overlay ────────────────────────────────────
-function openS(slot){S.srch=slot;S.sq='';document.getElementById('mc').innerHTML=bSrch();setTimeout(function(){fillList();var i=document.getElementById('si');if(i)i.focus()},50)}
-function closeS(){S.srch=null;S.sq='';render()}
+function openS(slot){S.srch=slot;S.sq='';var mc=document.getElementById('mc');mc.innerHTML=bSrch();enterContent(mc);setTimeout(function(){fillList();var i=document.getElementById('si');if(i)i.focus()},50)}
+function closeS(){S.srch=null;S.sq='';render();enterContent(document.getElementById('mc'))}
 function pick(id){
   if(S.srch==='p1')S.p1=id; else S.p2=id;
   if(S.p1===S.p2){if(S.srch==='p1')S.p2=null; else S.p1=null;}
-  S.wid=null;S.srch=null;S.sq='';render();
+  S.wid=null;S.srch=null;S.sq='';render();enterContent(document.getElementById('mc'));
 }
 function sFilter(q){S.sq=q;fillList()}
 function fillList(){
@@ -662,48 +945,88 @@ function fillList(){
   var el=document.getElementById('slist');if(!el)return;
   el.innerHTML=lst.map(function(p){
     var photo=getPhoto(p.id);
-    var av=photo?'<img src="'+photo+'" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:1.5px solid var(--bor);flex-shrink:0" alt="">':'<div class="av">'+ini(p.name)+'</div>';
-    return'<div class="pi" onclick="pick(\''+p.id+'\')"'+(p.id===cur?' style="border-color:var(--o);background:var(--ol)"':'')+'>'+av+'<div class="rii"><div class="rname">'+p.name+'</div></div>'+(p.id===cur?'<span style="color:var(--o);font-size:20px;line-height:1">&#10003;</span>':'')+
+    var av=photo?'<img loading="lazy" decoding="async" src="'+esc(photo)+'" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:1.5px solid var(--bor);flex-shrink:0" alt="">':'<div class="av">'+esc(ini(p.name))+'</div>';
+    return'<div class="pi" onclick="pick(\''+p.id+'\')"'+(p.id===cur?' style="border-color:var(--o);background:var(--ol)"':'')+'>'+av+'<div class="rii"><div class="rname">'+esc(p.name)+'</div></div>'+(p.id===cur?'<span style="color:var(--o);font-size:20px;line-height:1">&#10003;</span>':'')+
     '</div>';
   }).join('')||'<div class="empty">Geen resultaten</div>';
 }
 function clearP(s){if(s==='p1')S.p1=null; else S.p2=null; S.wid=null;render()}
-function setW(id){S.wid=id;render()}
+function setW(id){
+  if(S.wid===id)return;
+  S.wid=id;
+  render();
+  if(!motionAllowed())return;
+  var button=document.querySelector('.wr .wb.s');
+  if(!button)return;
+  playMotion(button,[{transform:'scale(.966)'},{transform:'scale(1.015)',offset:.6},{transform:'none'}],260);
+  playMotion(button.querySelector('.winner-mark'),[
+    {opacity:0,transform:'translateX(-7px) scale(.5) rotate(-60deg)'},
+    {opacity:1,transform:'translateX(1px) scale(1.14) rotate(6deg)',offset:.68},
+    {opacity:1,transform:'none'}
+  ],330,30);
+}
 
 // ── Match flow ───────────────────────────────────────────────
 function prep(){
-  var p1=find(S.p1),p2=find(S.p2);if(!p1||!p2){toast('Selecteer twee spelers');return}
-  if(!S.wid){toast('Selecteer de winnaar');return}
+  if(S.saving)return;
+  var p1=find(S.p1),p2=find(S.p2);if(!p1||!p2||p1.id===p2.id){toast('Selecteer twee verschillende spelers');return}
+  if(S.wid!==p1.id&&S.wid!==p2.id){toast('Selecteer de winnaar');return}
   var w=p1.id===S.wid?p1:p2,l=w===p1?p2:p1;
   var d=Math.round(K*(1-1/(1+Math.pow(10,(l.elo-w.elo)/400))));
-  S.middenPocket=false;S.pend={wid:w.id,lid:l.id,wn:w.name,ln:l.name,we:w.elo,le:l.elo,ww:w.wins,ll:l.losses,d:d,midden:false};
+  S.middenPocket=false;S.pend={wid:w.id,lid:l.id,wn:w.name,ln:l.name,we:w.elo,le:l.elo,ww:w.wins,ll:l.losses,d:d,midden:false,requestId:requestUUID(),attempted:false,year:S.seasonYear};
   S.step='confirm';render();
 }
-async function ok(){
-  var m=S.pend;
+// A request ID survives retries, so a response lost in transit cannot duplicate a match.
+function requestUUID(){
+  var bytes=new Uint8Array(16);crypto.getRandomValues(bytes);bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;
+  var h=Array.from(bytes,function(b){return b.toString(16).padStart(2,'0')}).join('');
+  return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+}
+function persistPending(){try{sessionStorage.setItem('dpi-pending-match',JSON.stringify(S.pend))}catch(e){}}
+function clearPending(){try{sessionStorage.removeItem('dpi-pending-match')}catch(e){}}
+function discardPending(){
+  if(!confirm('De vorige aanvraag is mogelijk al opgeslagen. Controleer de wedstrijdhistorie voordat je dezelfde wedstrijd opnieuw invoert. Toch sluiten?'))return false;
+  clearPending();S.pend=null;S.step='form';return true;
+}
+function restorePending(){
   try{
-    await Promise.all([
-      db.from('players').update({elo:m.we+m.d,wins:m.ww+1}).eq('id',m.wid),
-      db.from('players').update({elo:Math.max(200,m.le-m.d),losses:m.ll+1}).eq('id',m.lid),
-      db.from('matches').insert({winner_id:m.wid,loser_id:m.lid,delta:m.d,midden_pocket:m.midden||false})
-    ]);
-    await dbLoad();
-    await dbLoadQueue();
-    fireConfetti();
-    var winId=m.wid,d=m.d,wn=m.wn;
-    S.step='form';S.pend=null;S.wid=null;
+    var m=JSON.parse(sessionStorage.getItem('dpi-pending-match')||'null');
+    if(!m||!m.attempted||!m.requestId)return;
+    if(S.matches.some(function(x){return x.requestId===m.requestId})){clearPending();return}
+    if(!find(m.wid)||!find(m.lid)){clearPending();return}
+    if(!m.year){clearPending();return}
+    S.pend=m;S.p1=m.wid;S.p2=m.lid;S.wid=m.wid;S.view='w';S.step='confirm';
+  }catch(e){}
+}
+function rpcError(e){return esc(e&&e.message?e.message:String(e))}
+async function ok(){
+  if(S.saving||!S.pend)return;
+  var m=S.pend;S.saving=true;m.attempted=true;persistPending();render();
+  var result;
+  try{
+    var r=await db.rpc('dpi_register_match',{p_winner_id:String(m.wid),p_loser_id:String(m.lid),p_midden:!!m.midden,p_request_id:m.requestId,p_expected_year:Number(m.year)});
+    if(r.error)throw r.error;
+    result=r.data;
+    if(!result||!['saved','undone','season_changed'].includes(result.status))throw new Error('Geen geldige bevestiging van de database');
+  }catch(e){
+    S.saving=false;render();
+    if(e&&e.code==='PGRST202'){m.attempted=false;clearPending();render();toast('Installeer eerst de Supabase-update. Er is niets opgeslagen.');}
+    else toast('Opslag niet bevestigd: '+rpcError(e)+'. Probeer opnieuw met dezelfde aanvraag.');
+    return;
+  }
+  // The result is committed: never offer the same match again, even if refresh fails.
+  clearPending();S.pend=null;S.step='form';S.wid=null;S.p1=null;S.p2=null;
+  if(result.status==='saved'&&!result.duplicate)try{fireConfetti()}catch(e){}
+  try{
+    await dbLoad();await dbLoadQueue();
     var nextInQueue=S.queue.length>0?find(S.queue[0].speler_id):null;
-    if(nextInQueue&&nextInQueue.id!==winId){
-      S.p1=winId;S.p2=nextInQueue.id;
-      toast('+'+d+' ELO &middot; <strong>'+nextInQueue.name+'</strong> staat klaar &#129689;');
-    } else {
-      S.p1=null;S.p2=null;
-      toast('+'+d+' ELO voor '+wn+'!');
-    }
-    render();
-  }catch(e){toast('Fout: '+e.message)}
+    if(result.status==='saved'&&nextInQueue&&nextInQueue.id!==m.wid){S.p1=m.wid;S.p2=nextInQueue.id;}
+    toast(result.status==='season_changed'?'Het nieuwe seizoen is gestart. Voer de uitslag opnieuw in voor '+S.seasonYear+'.':result.status==='undone'?'Deze aanvraag is al ongedaan gemaakt.':result.duplicate?'Wedstrijd was al opgeslagen.':'+'+result.delta+' ELO voor '+esc(m.wn)+'!');
+  }catch(e){toast(result.status==='season_changed'?'Seizoen gewijzigd. Ververs de pagina voordat je verder speelt.':'Wedstrijd verwerkt. Ververs de pagina om de actuele stand te laden.');}
+  finally{S.saving=false;render();}
 }
 function toggleMidden(val){
+  if(S.saving||!S.pend||S.pend.attempted||S.pend.midden===val)return;
   S.middenPocket = val;
   // Update ELO delta — double if midden
   if(S.pend){
@@ -712,51 +1035,90 @@ function toggleMidden(val){
     S.pend.midden = val;
   }
   render();
+  var choice=document.getElementById(val?'pocket-yes':'pocket-no');
+  if(choice&&choice.focus)choice.focus({preventScroll:true});
 }
 
-function cancel(){S.step='form';S.pend=null;render()}
+function cancel(){if(S.saving)return;if(S.pend&&S.pend.attempted&&!discardPending())return;clearPending();S.step='form';S.pend=null;render()}
 
 // ── Confetti ─────────────────────────────────────────────────
+// One short burst from each rail. The canvas is independent of page re-renders.
+var stopCelebration=null;
 function fireConfetti(){
-  var host=document.getElementById('confetti-layer');
-  if(!host){host=document.createElement('div');host.id='confetti-layer';document.body.appendChild(host);}
-  var colors=['#e85d1a','#2a1a3e','#3aa86b','#c08a2a','#fff5dc','#a8341d','#ffffff'];
-  var N=80;
-  var W=window.innerWidth;
-  for(var i=0;i<N;i++){
-    var p=document.createElement('div');
-    p.className='confetti-piece';
-    var c=colors[i%colors.length];
-    var size=4+Math.random()*6;
-    var rot=Math.random()*360;
-    var x=W/2+(Math.random()-0.5)*60;
-    var dx=(Math.random()-0.5)*W*0.9;
-    var dy=window.innerHeight*0.65+Math.random()*window.innerHeight*0.25;
-    var dur=1100+Math.random()*900;
-    var delay=Math.random()*120;
-    var spin=(Math.random()*4-2)*720;
-    p.style.cssText='position:fixed;left:'+x+'px;top:-12px;width:'+size+'px;height:'+(size*1.6)+'px;background:'+c+';border-radius:1px;transform:rotate('+rot+'deg);opacity:.95;pointer-events:none;will-change:transform,opacity;z-index:9999';
-    host.appendChild(p);
-    p.animate([
-      {transform:'translate(0,0) rotate('+rot+'deg)',opacity:1},
-      {transform:'translate('+dx+'px,'+dy+'px) rotate('+(rot+spin)+'deg)',opacity:0}
-    ],{duration:dur,delay:delay,easing:'cubic-bezier(.2,.6,.4,1)',fill:'forwards'}).onfinish=function(el){return function(){el.remove();}}(p);
+  if(!motionAllowed()||document.hidden||typeof window.requestAnimationFrame!=='function')return;
+  if(stopCelebration)stopCelebration();
+  var canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+  if(!ctx)return;
+  var w=window.innerWidth,h=window.innerHeight,ratio=Math.min(window.devicePixelRatio||1,2);
+  if(w<=0||h<=0)return;
+  canvas.id='confetti-layer';
+  canvas.setAttribute('aria-hidden','true');
+  canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+  ctx.scale(ratio,ratio);
+  var palette=['#ed631f','#f4ac29','#784fc5','#20ac83','#ef6690','#4658cc'];
+  var pieces=[],count=w<640?54:88,frame,start,media=window.matchMedia('(prefers-reduced-motion: reduce)');
+  for(var i=0;i<count;i++){
+    var lift=h*(.26+Math.random()*.42),peak=.39+Math.random()*.23;
+    pieces.push({
+      side:i%2,delay:Math.random()*.13,y:h*(.64+.12*Math.random()),lift:lift,peak:peak,
+      reach:w*(.08+Math.random()*.5),drift:4+Math.random()*12,
+      angle:Math.random()*6.28,spin:5+Math.random()*10,
+      size:3+Math.random()*3,color:palette[(i+Math.floor(i/6))%palette.length],dot:i%5===0
+    });
   }
+  function stop(){
+    window.cancelAnimationFrame(frame);
+    document.removeEventListener('visibilitychange',stop);
+    window.removeEventListener('pagehide',stop);
+    canvas.remove();
+    stopCelebration=null;
+  }
+  function draw(now){
+    if(start===undefined)start=now;
+    var elapsed=(now-start)/1000;
+    if(elapsed>=1.8||media.matches||document.hidden){stop();return}
+    ctx.clearRect(0,0,w,h);
+    var live=false;
+    for(var j=0;j<pieces.length;j++){
+      var p=pieces[j],t=elapsed-p.delay;
+      if(t<0){live=true;continue}
+      var u=t/p.peak,y=p.y-p.lift*u*(2-u);
+      if(y>h+14||t>1.65)continue;
+      live=true;
+      var x=p.reach*(1-Math.exp(-2.8*t))+p.drift*Math.sin(t*7+p.angle)*t;
+      ctx.save();
+      ctx.translate(p.side?w-x:x,y);
+      ctx.rotate(p.angle+t*p.spin*(p.side?1:-1));
+      ctx.fillStyle=p.color;
+      ctx.globalAlpha=Math.min(1,(1.65-t)*3.3);
+      var s=p.size;
+      if(p.dot){ctx.beginPath();ctx.arc(0,0,s*.68,0,Math.PI*2);ctx.fill()}
+      else{ctx.scale(.22+.78*Math.abs(Math.cos(t*p.spin+p.angle)),1);ctx.fillRect(-s*.55,-s,1.1*s,2*s)}
+      ctx.restore();
+    }
+    if(live)frame=window.requestAnimationFrame(draw);else stop();
+  }
+  document.body.appendChild(canvas);
+  stopCelebration=stop;
+  document.addEventListener('visibilitychange',stop);
+  window.addEventListener('pagehide',stop);
+  frame=window.requestAnimationFrame(draw);
 }
 
 // ── Undo ─────────────────────────────────────────────────────
 async function undo(){
-  var last=S.matches[0];if(!last){toast('Geen wedstrijd om ongedaan te maken');return}
+  if(S.saving)return;
+  var last=currentMatches()[0];if(!last){toast('Geen wedstrijd in het lopende seizoen om ongedaan te maken');return}
   if(!confirm('Laatste wedstrijd ongedaan maken?'))return;
-  var w=find(last.wid),l=find(last.lid);if(!w||!l)return;
+  S.saving=true;render();
   try{
-    await Promise.all([
-      db.from('matches').delete().eq('id',last.id),
-      db.from('players').update({elo:w.elo-last.d,wins:Math.max(0,w.wins-1)}).eq('id',w.id),
-      db.from('players').update({elo:l.elo+last.d,losses:Math.max(0,l.losses-1)}).eq('id',l.id)
-    ]);
-    await dbLoad();toast('Wedstrijd ongedaan gemaakt');render();
-  }catch(e){toast('Fout: '+e.message)}
+    var r=await db.rpc('dpi_undo_latest_match',{p_expected_id:String(last.id)});
+    if(r.error)throw r.error;
+    if(!r.data||!['undone','changed'].includes(r.data.status))throw new Error('Geen geldige bevestiging');
+    await dbLoad();await dbLoadQueue();
+    toast(r.data.status==='changed'?'De laatste wedstrijd of het seizoen is gewijzigd. Controleer de actuele stand.':'Wedstrijd ongedaan gemaakt');
+  }catch(e){toast(e&&e.code==='PGRST202'?'Installeer eerst de Supabase-update.':'Correctie niet bevestigd: '+rpcError(e)+'. Ververs en controleer de stand.');}
+  finally{S.saving=false;render()}
 }
 
 // ── Queue actions ─────────────────────────────────────────────
@@ -764,7 +1126,7 @@ async function addQueue(pid){
   var ok=await dbAddQueue(pid);
   if(!ok){toast('Staat al in de wachtrij');return}
   await dbLoadQueue();
-  var p=find(pid);toast((p?p.name:'Speler')+' staat in de rij! &#129689;');render();
+  var p=find(pid);toast((p?esc(p.name):'Speler')+' staat in de rij! &#129689;');render();
 }
 async function savePijler(pid, pijler){
   try{
@@ -780,7 +1142,7 @@ async function addQueueAndBack(pid){
   var ok=await dbAddQueue(pid);
   if(!ok){toast('Staat al in de wachtrij');return}
   await dbLoadQueue();
-  var p=find(pid);toast((p?p.name:'Speler')+' staat in de rij! &#129689;');render();
+  var p=find(pid);toast((p?esc(p.name):'Speler')+' staat in de rij! &#129689;');render();
 }
 async function removeQueue(qid){
   await dbRemoveQueue(qid);
@@ -799,28 +1161,44 @@ function qSearch(val){
 }
 
 // ── Player management ─────────────────────────────────────────
-function goP(id){if(S.view==='k')S.view='p';S.selP=id;render()}
+function goP(id,year){if(S.saving||S.renaming)return;var selected=year||(S.view==='k'?S.rankYear:null)||S.seasonYear;S.renameId=null;S.view='p';S.selP=String(id);S.histYear=String(selected);S.histResult='all';S.histOpponent='all';S.histPage=1;render();document.getElementById('mc').scrollTop=0}
+function editPlayerName(id){
+  var p=find(id);if(!p||S.renaming)return;
+  S.renameId=id;S.renameDraft=p.name;render();
+  var input=document.getElementById('rename-input');if(input){input.focus();input.select()}
+}
+function cancelRename(){if(S.renaming)return;S.renameId=null;S.renameDraft='';render()}
+async function savePlayerName(id){
+  if(S.renaming||S.renameId!==id)return;
+  var name=S.renameDraft.trim(),p=find(id);
+  if(!p||!name||Array.from(name).length>60||/[\x00-\x1f\x7f]/.test(name)){toast('Gebruik een naam van 1 tot 60 tekens');return}
+  if(S.players.some(function(other){return other.id!==id&&other.name.trim().toLowerCase()===name.toLowerCase()})){toast('Deze naam bestaat al');return}
+  if(name===p.name){cancelRename();return}
+  S.renaming=true;render();
+  try{
+    var r=await db.rpc('dpi_rename_player',{p_player_id:String(id),p_name:name});
+    if(r.error)throw r.error;
+    if(!r.data||r.data.status!=='saved')throw new Error('Naamwijziging niet bevestigd');
+    S.players=S.players.map(function(other){return other.id===id?Object.assign({},other,{name:r.data.name}):other});
+    S.renameId=null;S.renameDraft='';toast('Naam gewijzigd');
+  }catch(e){toast(e&&e.code==='PGRST202'?'Installeer eerst de Supabase-update.':'Naam niet gewijzigd: '+rpcError(e));}
+  finally{S.renaming=false;render()}
+}
 async function addP(){
   var i=document.getElementById('nn'),n=i&&i.value?i.value.trim():'';
   if(!n){toast('Vul een naam in');return}
   if(S.players.filter(function(p){return p.name.toLowerCase()===n.toLowerCase()}).length){toast('Bestaat al');return}
   try{
     var r=await db.from('players').insert({name:n,elo:ELO0,wins:0,losses:0}).select().single();
-    S.players=S.players.concat([{id:r.data.id,name:r.data.name,elo:r.data.elo,wins:r.data.wins,losses:r.data.losses}]);
-    if(i)i.value='';toast(n+' toegevoegd!');render();
+    S.players=S.players.concat([{id:String(r.data.id),name:r.data.name,elo:r.data.elo,wins:r.data.wins,losses:r.data.losses}]);
+    if(i)i.value='';toast(esc(n)+' toegevoegd!');render();
   }catch(e){toast('Fout: '+e.message)}
 }
 async function delP(id){
   var p=find(id);if(!p)return;
-  var msg = p.wins+p.losses > 0
-    ? 'Dit verwijdert het profiel van '+p.name+' definitief, inclusief alle '+( p.wins+p.losses)+' gespeelde wedstrijden. Dit kan niet ongedaan worden gemaakt.'
-    : 'Weet je zeker dat je '+p.name+' wilt verwijderen? Dit kan niet ongedaan worden gemaakt.';
-  showModal('Speler verwijderen', msg, 'Definitief verwijderen', async function(){
-    try{
-      await removePhoto(id);
-      await Promise.all([db.from('matches').delete().or('winner_id.eq.'+id+',loser_id.eq.'+id),db.from('players').delete().eq('id',id)]);
-      await dbLoad();S.selP=null;toast(p.name+' verwijderd');render();
-    }catch(e){toast('Fout: '+e.message)}
+  if(p.wins+p.losses>0||playerMatches(p.id).length||S.archive.some(function(a){return a.id===String(id)&&a.wins+a.losses>0})){toast('Spelers met wedstrijdhistorie kunnen niet worden verwijderd. Zo blijven eerdere klassementen intact.');return}
+  showModal('Speler verwijderen','Weet je zeker dat je '+p.name+' wilt verwijderen?','Definitief verwijderen',async function(){
+    try{var r=await db.from('players').delete().eq('id',id).select('id').single();if(r.error)throw r.error;await removePhoto(id);await dbLoad();S.selP=null;toast(esc(p.name)+' verwijderd');render()}catch(e){toast('Fout: '+rpcError(e))}
   });
 }
 function filterP(q){
@@ -831,27 +1209,30 @@ function filterP(q){
     var r=0;for(var i=0;i<s.length;i++){if(s[i].id===p.id){r=i+1;break}}
     var t=p.wins+p.losses;
     var photo=getPhoto(p.id);
-    var av=photo?'<img src="'+photo+'" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:1.5px solid var(--bor);flex-shrink:0" alt="">':'<div class="av" style="width:42px;height:42px;font-size:14px">'+ini(p.name)+'</div>';
-    return'<div class="pi pi-lg" onclick="goP(\''+p.id+'\')">'+av+'<div class="rii"><div class="rname">'+p.name+'</div><div class="rsub">#'+r+' &middot; '+p.wins+'W '+p.losses+'V'+(t?'':' &middot; inactief')+'</div></div><div class="elo">'+p.elo+'</div></div>';
+    var av=photo?'<img loading="lazy" decoding="async" src="'+esc(photo)+'" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:1.5px solid var(--bor);flex-shrink:0" alt="">':'<div class="av" style="width:42px;height:42px;font-size:14px">'+esc(ini(p.name))+'</div>';
+    return'<div class="pi pi-lg" onclick="goP(\''+p.id+'\')">'+av+'<div class="rii"><div class="rname">'+esc(p.name)+'</div><div class="rsub">#'+r+' &middot; '+p.wins+'W '+p.losses+'V'+(t?'':' &middot; inactief')+'</div></div><div class="elo">'+p.elo+'</div></div>';
   }).join('')||'<div class="empty">Niet gevonden</div>';
 }
 
 // Photo functions moved above
 
 // ── ELO chart ────────────────────────────────────────────────
-function eloChart(pid){
-  var pm=S.matches.filter(function(m){return m.wid===pid||m.lid===pid}).slice(0,20).slice().reverse();
-  if(pm.length<2)return'';
-  var eloH=[],run=1200;
-  pm.forEach(function(m){run=m.wid===pid?run+m.d:run-m.d;eloH.push(run)});
+function eloChart(pid,year){
+  if(year==='all')return '<div class="card history-note">Kies één seizoen om het ELO-verloop te zien. Elk seizoen vanaf 2027 start op 1200 ELO.</div>';
+  var all=playerSeasonMatches(pid,year),player=seasonPlayer(pid,year);
+  var pm=all.slice().reverse();
+  if(!pm.length||!player)return'';
+  var run=Number(player.elo), byId=new Map();
+  all.forEach(function(m){byId.set(m.id,run);run-=signedDelta(m,pid)});
+  var eloH=[byId.get(pm[0].id)-signedDelta(pm[0],pid)].concat(pm.map(function(m){return byId.get(m.id)}));
   // pad domain by ~5% so points don't sit on edges
-  var rawMin=Math.min.apply(null,eloH),rawMax=Math.max.apply(null,eloH);
+  var rawMin=eloH.reduce(function(a,b){return Math.min(a,b)},Infinity),rawMax=eloH.reduce(function(a,b){return Math.max(a,b)},-Infinity);
   var span=Math.max(20,rawMax-rawMin);
   var minE=Math.floor((rawMin-span*0.1)/5)*5,maxE=Math.ceil((rawMax+span*0.1)/5)*5,range=maxE-minE||1;
   // round nice tick values
   var midE=Math.round((minE+maxE)/2);
   // layout: left axis gutter for labels
-  var W=280,H=84,padT=8,padB=18,padL=34,padR=8;
+  var W=330,H=142,padT=14,padB=24,padL=40,padR=12;
   var plotW=W-padL-padR,plotH=H-padT-padB;
   function xAt(i){return padL+i*plotW/(eloH.length-1)}
   function yAt(e){return padT+plotH-(e-minE)/range*plotH}
@@ -867,25 +1248,24 @@ function eloChart(pid){
     grid+='<text x="'+(padL-6)+'" y="'+(gridY[i]+3)+'" text-anchor="end" font-size="9" fill="var(--mute)" font-family="JetBrains Mono, ui-monospace, monospace">'+ticks[i]+'</text>';
   }
   // x-axis baseline + first/last match labels
-  var firstD=S.matches[S.matches.length-1]?new Date(S.matches[S.matches.length-1].date):null;
-  var firstLabel=pm[0]?new Date(pm[0].date).toLocaleDateString('nl-NL',{day:'numeric',month:'short'}):'';
-  var lastLabel=pm[pm.length-1]?new Date(pm[pm.length-1].date).toLocaleDateString('nl-NL',{day:'numeric',month:'short'}):'';
+  var firstLabel=pm[0]?dayFormatter.format(matchTime(pm[0])):'';
+  var lastLabel=pm[pm.length-1]?dayFormatter.format(matchTime(pm[pm.length-1])):'';
   return'<div class="card" style="padding:14px 14px 10px;margin-bottom:10px">'+
     '<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px">'+
-      '<div class="lbl" style="margin-bottom:0">ELO verloop</div>'+
+      '<div class="chart-title">ELO-verloop · '+(year==='all'?'Alle jaren':year)+'</div>'+
       '<div class="mono" style="font-size:11px;color:'+col+';font-weight:600">'+(diff>=0?'+':'')+diff+'</div>'+
     '</div>'+
-    '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:84px;display:block;overflow:visible">'+
+    '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;max-height:250px;display:block;overflow:visible" role="img" aria-label="ELO-verloop op basis van geregistreerde wedstrijden">'+
     '<defs><linearGradient id="g'+pid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+col+'" stop-opacity="0.16"/><stop offset="100%" stop-color="'+col+'" stop-opacity="0"/></linearGradient></defs>'+
     grid+
     '<line x1="'+padL+'" y1="'+(padT+plotH)+'" x2="'+(W-padR)+'" y2="'+(padT+plotH)+'" stroke="var(--line)" stroke-width="1"/>'+
     '<polygon points="'+padL+','+(padT+plotH)+' '+pts+' '+lx+','+(padT+plotH)+'" fill="url(#g'+pid+')"/>'+
-    '<polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>'+
+    '<polyline class="trend-path" pathLength="1" points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>'+
     '<circle cx="'+lx+'" cy="'+ly+'" r="3" fill="'+col+'"/>'+
     '<text x="'+padL+'" y="'+(H-4)+'" font-size="9" fill="var(--mute)" font-family="JetBrains Mono, ui-monospace, monospace">'+firstLabel+'</text>'+
     '<text x="'+(W-padR)+'" y="'+(H-4)+'" text-anchor="end" font-size="9" fill="var(--mute)" font-family="JetBrains Mono, ui-monospace, monospace">'+lastLabel+'</text>'+
     '</svg>'+
-    '<div style="font-size:11px;color:var(--mute);margin-top:2px">'+eloH.length+' wedstrijden</div>'+
+    '<div style="font-size:11px;color:var(--mute);margin-top:2px">'+pm.length+' wedstrijden · gereconstrueerd uit geregistreerde ELO-mutaties</div>'+
     '</div>';
 }
 
@@ -893,7 +1273,7 @@ function eloChart(pid){
 function kiAvatar(pid,size){
   size=size||30;
   var photo=getPhoto(pid);
-  if(photo)return'<img src="'+photo+'" style="width:'+size+'px;height:'+size+'px;border-radius:50%;object-fit:cover;border:1.5px solid var(--bor);flex-shrink:0;display:block" alt="">';
+  if(photo)return'<img loading="lazy" decoding="async" src="'+esc(photo)+'" style="width:'+size+'px;height:'+size+'px;border-radius:50%;object-fit:cover;border:1.5px solid var(--bor);flex-shrink:0;display:block" alt="">';
   return'<div style="width:'+size+'px;height:'+size+'px;border-radius:50%;background:#eee;border:1.5px solid var(--bor);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden">'+
     '<svg viewBox="0 0 24 24" width="'+(size*0.6)+'" height="'+(size*0.6)+'" fill="var(--mid)"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div>';
 }
@@ -908,7 +1288,7 @@ function kiCard(p,pos,total){
   var rankDisp=pos<=3
     ?(pos===1?'🏆':pos===2?'🥈':'🥉')
     :isLast?'💩':pos;
-  var aq=getActiveQueue();var qpos=-1;
+  var aq=S.rankYear===S.seasonYear?getActiveQueue():[];var qpos=-1;
   for(var i=0;i<aq.length;i++){if(aq[i].speler_id===p.id){qpos=i+1;break}}
   var qmark=qpos===1?'<span class="qchip">▶ Eerste munt</span>':qpos>1?'<span class="qchip-2">#'+qpos+' in rij</span>':'';
   var tot=p.wins+p.losses,pct=tot?Math.round(p.wins/tot*100):0;
@@ -925,11 +1305,11 @@ function kiCard(p,pos,total){
     '<div class="ki-num '+nc+'">'+rankDisp+'</div>'+
     '<div class="ki-av-wrap">'+kiAvatar(p.id,avSize)+'</div>'+
     '<div class="ki-info">'+
-      '<div class="ki-name">'+p.name+(qmark?' '+qmark:'')+'</div>'+
+      '<div class="ki-name">'+esc(p.name)+(qmark?' '+qmark:'')+'</div>'+
       statsLine+
     '</div>'+
     '<div class="ki-right">'+
-      arrow(p.id)+
+      (S.rankYear===S.seasonYear?arrow(p.id):'')+
       '<div class="ki-elo">'+p.elo+'</div>'+
     '</div>'+
     '</div>';
@@ -943,10 +1323,14 @@ function bSrch(){
   '</div><div id="slist" style="margin-top:10px"></div>';
 }
 
+function unrankedSeasonRow(p,year){return '<div class="pi pi-lg" onclick="goP(this.dataset.pid,'+year+')" data-pid="'+esc(p.id)+'">'+kiAvatar(p.id,42)+'<div class="rii"><div class="rname">'+esc(p.name)+'</div><div class="rsub">Nog niet gespeeld</div></div><div class="elo">'+p.elo+'</div></div>'}
 function bK(){
-  var act=active();
-  var aq=getActiveQueue();
-  var html='';
+  var year=S.rankYear||S.seasonYear,live=year===S.seasonYear;
+  var allRanked=live?sorted():archivedPlayers(year),act=allRanked.filter(function(p){return p.wins+p.losses>0});
+  var aq=live?getActiveQueue():[];
+  var html=seasonHeading(false,year,seasonMatches(year).length);
+  if(!live)html+='<p class="history-note">Deze eindstand is bevroren. Latere uitslagen of profielwijzigingen veranderen dit klassement niet.</p>';
+  if(live){
 
   // Wachtrij banner
   if(aq.length>0){
@@ -964,7 +1348,7 @@ function bK(){
       html+='<div class="qcoin" title="muntje ingelegd" style="font-size:'+coinSize+'px;line-height:1;width:32px;text-align:center;flex-shrink:0">\ud83e\ude99</div>';
       html+=kiAvatar(qp.id,avatarSize);
       html+='<div style="flex:1;min-width:0">';
-      html+='<div style="font-size:'+(isFirst?'15px':'13px')+';font-weight:'+(isFirst?'600':'500')+';color:var(--ink);letter-spacing:-.005em">'+qp.name+'</div>';
+      html+='<div style="font-size:'+(isFirst?'15px':'13px')+';font-weight:'+(isFirst?'600':'500')+';color:var(--ink);letter-spacing:-.005em">'+esc(qp.name)+'</div>';
       var waitMin=Math.max(0,Math.floor((Date.now()-new Date(qe.aangemaakt_op).getTime())/60000));
       var waitTxt=waitMin<1?'net ingelegd':waitMin+' min';
       html+='<div class="mono" style="font-size:11px;color:'+(isFirst?'var(--felt-d)':'var(--mute)')+';margin-top:1px;font-weight:'+(isFirst?'600':'400')+'">'+waitTxt+'</div>';
@@ -982,9 +1366,10 @@ function bK(){
     html+='</div>';
   }
 
+  }
   if(!act.length){
-    html+='<div class="lbl">Klassement</div><div class="empty">Nog geen wedstrijden.<br>Tik op de plus knop hieronder.</div>';
-    return html;
+    html+='<div class="card"><h2 class="section-heading">'+(live?'Iedereen begint op 1200 ELO':'Geen wedstrijden in dit seizoen')+'</h2><div class="empty">'+(live?'De eerste wedstrijd bepaalt de nieuwe rangorde.':'Geen actieve spelers.')+'</div></div>';
+    html+='<div class="kcols">'+allRanked.map(function(p){return unrankedSeasonRow(p,year)}).join('')+'</div>';return html;
   }
   // ── Slider: Algemeen | Per pijler ─────────────────────
   html+='<div class="k-slider">';
@@ -1013,7 +1398,7 @@ function bK(){
         var pos=pi+1;
         var medal=pos===1?'&#127947;':pos===2?'&#129352;':pos===3?'&#129353;':'';
         var isOpen=S.expandedPijler===pl.name;
-        html+='<div style="background:var(--surface);border-radius:var(--r);border:1px solid '+(isOpen?pl.col:'var(--line)')+';margin-bottom:6px;overflow:hidden">';
+        html+='<div class="pillar-card" style="background:var(--surface);border-radius:var(--r);border:1px solid '+(isOpen?pl.col:'var(--line)')+';margin-bottom:6px;overflow:hidden">';
         html+='<div onclick="S.expandedPijler='+(isOpen?'null':"'"+pl.name+"'")+';render()" style="display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer">';
         html+='<div style="font-size:13px;font-weight:700;color:var(--mute);width:22px;text-align:center;flex-shrink:0">'+(medal||pos)+'</div>';
         html+='<div style="width:10px;height:10px;border-radius:50%;background:'+pl.col+';flex-shrink:0"></div>';
@@ -1028,13 +1413,13 @@ function bK(){
         html+='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--mute)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;transition:transform .2s;transform:'+(isOpen?'rotate(90deg)':'rotate(0deg)')+'"><polyline points="9 18 15 12 9 6"/></svg>';
         html+='</div>';
         if(isOpen){
-          html+='<div style="border-top:1px solid var(--line-2);padding:8px 14px 12px">';
+          html+='<div class="pillar-roster" style="border-top:1px solid var(--line-2);padding:8px 14px 12px">';
           for(var pp=0;pp<pl.players.length;pp++){
             var sp=pl.players[pp];
             html+='<div onclick="goP(\''+sp.id+'\''+')" style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line-2);cursor:pointer">';
             html+='<div style="font-size:12px;font-weight:600;color:var(--mute);width:18px;text-align:right;flex-shrink:0">'+(pp+1)+'</div>';
             html+=kiAvatar(sp.id,30);
-            html+='<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+sp.name+'</div>';
+            html+='<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(sp.name)+'</div>';
             html+='<div style="font-size:11px;color:var(--mute)">'+sp.wins+'W &middot; '+sp.losses+'V</div></div>';
             html+='<div style="font-size:14px;font-weight:700;color:'+pl.col+'">'+sp.elo+'</div>';
             html+='</div>';
@@ -1053,33 +1438,39 @@ function bK(){
       return card;
     }).join('')+'</div>';
   }
+  var inactive=allRanked.filter(function(p){return p.wins+p.losses===0});
+  if(inactive.length&&S.kView==='overall')html+='<h2 class="section-heading">Nog niet gespeeld · '+inactive.length+'</h2><div class="kcols">'+inactive.map(function(p){return unrankedSeasonRow(p,year)}).join('')+'</div>';
   return html;
 }
 
 
 function bW(){
   var p1=find(S.p1),p2=find(S.p2);
-  var lw=S.matches[0]?find(S.matches[0].wid):null,ll=S.matches[0]?find(S.matches[0].lid):null;
+  var season=currentMatches(),lw=season[0]?find(season[0].wid):null,ll=season[0]?find(season[0].lid):null;
   var html='';
-  if(lw&&ll)html+='<div class="ub"><div style="flex:1;font-size:12px;color:var(--mute)">Laatste &middot; <strong style="color:var(--ink);font-weight:500">'+lw.name+'</strong> won van '+ll.name+'</div><button class="ubtn" onclick="undo()">&#8617; Ongedaan</button></div>';
-  html+='<div class="lbl">Nieuwe wedstrijd</div><div class="card">';
+  if(lw&&ll)html+='<div class="ub"><div style="flex:1;font-size:12px;color:var(--mute)">Laatste &middot; <strong style="color:var(--ink);font-weight:500">'+esc(lw.name)+'</strong> won van '+esc(ll.name)+'</div><button class="ubtn" onclick="undo()" '+(S.saving?'disabled':'')+'>&#8617; Ongedaan</button></div>';
+  html+='<div class="lbl">Nieuwe wedstrijd · '+S.seasonYear+'</div><div class="card">';
   html+='<div style="margin-bottom:14px"><div class="plbl">Speler 1</div><div class="pp'+(p1?' f':'')+'" onclick="openS(\'p1\')">';
-  if(p1)html+='<span style="flex:1;font-size:14px;color:var(--ink);font-weight:500">'+p1.name+'</span><button onclick="event.stopPropagation();clearP(\'p1\')" style="border:none;background:none;color:var(--mute);cursor:pointer;font-size:20px;padding:0 0 0 8px;line-height:1;-webkit-appearance:none;appearance:none">&#215;</button>';
+  if(p1)html+='<span style="flex:1;font-size:14px;color:var(--ink);font-weight:500">'+esc(p1.name)+'</span><button onclick="event.stopPropagation();clearP(\'p1\')" style="border:none;background:none;color:var(--mute);cursor:pointer;font-size:20px;padding:0 0 0 8px;line-height:1;-webkit-appearance:none;appearance:none">&#215;</button>';
   else html+='<span style="flex:1;font-size:14px;color:var(--mute)">Kies speler</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--mute)" stroke-width="1.8"><polyline points="6 9 12 15 18 9"/></svg>';
   html+='</div></div>';
   html+='<div style="margin-bottom:14px"><div class="plbl">Speler 2</div><div class="pp'+(p2?' f':'')+'" onclick="openS(\'p2\')">';
-  if(p2)html+='<span style="flex:1;font-size:14px;color:var(--ink);font-weight:500">'+p2.name+'</span><button onclick="event.stopPropagation();clearP(\'p2\')" style="border:none;background:none;color:var(--mute);cursor:pointer;font-size:20px;padding:0 0 0 8px;line-height:1;-webkit-appearance:none;appearance:none">&#215;</button>';
+  if(p2)html+='<span style="flex:1;font-size:14px;color:var(--ink);font-weight:500">'+esc(p2.name)+'</span><button onclick="event.stopPropagation();clearP(\'p2\')" style="border:none;background:none;color:var(--mute);cursor:pointer;font-size:20px;padding:0 0 0 8px;line-height:1;-webkit-appearance:none;appearance:none">&#215;</button>';
   else html+='<span style="flex:1;font-size:14px;color:var(--mute)">Kies speler</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--mute)" stroke-width="1.8"><polyline points="6 9 12 15 18 9"/></svg>';
   html+='</div></div>';
-  if(p1&&p2)html+='<div class="plbl">Winnaar</div><div class="wr"><button class="wb'+(S.wid===p1.id?' s':'')+'" onclick="setW(\''+p1.id+'\')">'+p1.name+'</button><button class="wb'+(S.wid===p2.id?' s':'')+'" onclick="setW(\''+p2.id+'\')">'+p2.name+'</button></div>';
+  if(p1&&p2)html+='<div class="plbl">Winnaar</div><div class="wr">'+[p1,p2].map(function(player){
+    var selected=S.wid===player.id;
+    return '<button type="button" class="wb'+(selected?' s':'')+'" aria-pressed="'+selected+'" onclick="setW(\''+player.id+'\')">'+
+      (selected?'<span class="winner-mark" aria-hidden="true"></span>':'')+'<span>'+esc(player.name)+'</span></button>';
+  }).join('')+'</div>';
   else html+='<div style="font-size:13px;color:var(--mute);margin-bottom:14px">Selecteer eerst twee spelers</div>';
   html+='<button class="btn" onclick="prep()"'+((!p1||!p2||!S.wid)?' disabled':'')+'>Doorgaan &#8594;</button></div>';
-  var rc=S.matches.slice(0,6);
+  var rc=season.slice(0,6);
   if(rc.length){
     html+='<div class="lbl" style="margin-top:18px">Recente wedstrijden</div><div class="card" style="padding:4px 14px">';
     rc.forEach(function(m){
-      var w=find(m.wid),l=find(m.lid),ds=new Date(m.date).toLocaleDateString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-      html+='<div class="mi"><div><div style="font-size:13px;color:var(--ink);font-weight:400"><strong style="font-weight:700;color:var(--pos)">'+(w?w.name:'?')+'</strong> <span style="color:var(--mute);font-weight:400">vs</span> '+(l?l.name:'?')+'</div><div class="mono" style="font-size:11px;color:var(--mute);margin-top:2px">'+ds+' &middot; +'+m.d+'</div></div><span class="badge bw">won</span></div>';
+      var w=find(m.wid),l=find(m.lid),ds=dateTimeFormatter.format(matchTime(m));
+      html+='<div class="mi"><div><div style="font-size:13px;color:var(--ink);font-weight:400"><strong style="font-weight:700;color:var(--pos)">'+(w?esc(w.name):'?')+'</strong> <span style="color:var(--mute);font-weight:400">vs</span> '+(l?esc(l.name):'?')+'</div><div class="mono" style="font-size:11px;color:var(--mute);margin-top:2px">'+ds+' &middot; +'+m.d+'</div></div><span class="badge bw">won</span></div>';
     });
     html+='</div>';
   }
@@ -1087,26 +1478,26 @@ function bW(){
 }
 
 function bConf(){
-  var m=S.pend,nwe=m.we+m.d,nle=Math.max(200,m.le-m.d);
+  var m=S.pend,nwe=m.we+m.d,nle=Math.max(200,m.le-m.d),locked=S.saving||m.attempted;
   var nextP=S.queue.length>0?find(S.queue[0].speler_id):null;
   return'<div class="cw">'+
-    '<div style="font-size:11px;color:var(--mute);font-weight:500;letter-spacing:.04em;margin-bottom:8px">BEVESTIG UITSLAG</div>'+
-    '<div style="font-size:22px;font-weight:600;color:var(--ink);margin-bottom:4px;letter-spacing:-.02em">'+m.wn+' wint</div>'+
-    '<div style="font-size:13px;color:var(--mute);margin-bottom:22px">van '+m.ln+'</div>'+
+    '<div style="font-size:11px;color:var(--mute);font-weight:500;letter-spacing:.04em;margin-bottom:8px">BEVESTIG UITSLAG · '+m.year+'</div>'+
+    '<div style="font-size:22px;font-weight:600;color:var(--ink);margin-bottom:4px;letter-spacing:-.02em">'+esc(m.wn)+' wint</div>'+
+    '<div style="font-size:13px;color:var(--mute);margin-bottom:22px">van '+esc(m.ln)+'</div>'+
     '<div class="cc">'+
-    '<div class="cx">'+kiAvatar(m.wid,72)+'<div style="font-size:13px;font-weight:500;color:var(--ink)">'+m.wn+'</div><div class="mono" style="font-size:11px;color:var(--mute)">'+m.we+' &#8594; '+nwe+'</div><div class="mono" style="font-size:13px;color:var(--pos);font-weight:600;margin-top:4px">+'+m.d+'</div></div>'+
-    '<div class="cx">'+kiAvatar(m.lid,72)+'<div style="font-size:13px;font-weight:500;color:var(--ink)">'+m.ln+'</div><div class="mono" style="font-size:11px;color:var(--mute)">'+m.le+' &#8594; '+nle+'</div><div class="mono" style="font-size:13px;color:var(--neg);font-weight:600;margin-top:4px">-'+m.d+'</div></div>'+
+    '<div class="cx">'+kiAvatar(m.wid,72)+'<div style="font-size:13px;font-weight:500;color:var(--ink)">'+esc(m.wn)+'</div><div class="mono" style="font-size:11px;color:var(--mute)">'+m.we+' &#8594; '+nwe+'</div><div class="mono" style="font-size:13px;color:var(--pos);font-weight:600;margin-top:4px">+'+m.d+'</div></div>'+
+    '<div class="cx">'+kiAvatar(m.lid,72)+'<div style="font-size:13px;font-weight:500;color:var(--ink)">'+esc(m.ln)+'</div><div class="mono" style="font-size:11px;color:var(--mute)">'+m.le+' &#8594; '+nle+'</div><div class="mono" style="font-size:13px;color:var(--neg);font-weight:600;margin-top:4px">-'+(m.le-nle)+'</div></div>'+
     '</div>'+
-    (nextP&&nextP.id!==m.wid?'<div style="background:var(--felt-l);border:1px solid var(--felt);border-radius:var(--r);padding:10px 14px;width:100%;margin-bottom:14px;text-align:left;display:flex;align-items:center;gap:11px">'+kiAvatar(nextP.id,30)+'<div><div style="font-size:10px;font-weight:500;color:var(--felt-d);letter-spacing:.04em">VOLGENDE SPELER DIE AAN DE BEURT IS</div><div style="font-size:14px;font-weight:600;color:var(--ink);margin-top:1px">'+nextP.name+'</div></div></div>':'')+
-    '<div style="margin-bottom:16px;background:var(--surface-2);border-radius:var(--r);padding:14px">'+
-    '<div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:10px;display:flex;align-items:center;gap:6px"><span style="font-size:16px">🎯</span> Eindigde in de middenpocket?</div>'+
-    '<div style="display:flex;gap:8px">'+
-    '<button onclick="toggleMidden(false)" style="flex:1;padding:9px;border-radius:var(--r-sm);border:1.5px solid '+(m.midden?'var(--line)':'var(--felt)')+';background:'+(m.midden?'var(--surface)':'var(--felt-l)')+';font-size:13px;font-weight:600;color:'+(m.midden?'var(--mute)':'var(--felt-d)')+';font-family:inherit;cursor:pointer">Nee</button>'+
-    '<button onclick="toggleMidden(true)" style="flex:1;padding:9px;border-radius:var(--r-sm);border:1.5px solid '+(m.midden?'var(--felt)':'var(--line)')+';background:'+(m.midden?'var(--felt)':'var(--surface)')+';font-size:13px;font-weight:600;color:'+(m.midden?'#fff':'var(--mute)')+';font-family:inherit;cursor:pointer">Ja — 2× ELO! 🎯</button>'+
+    (nextP&&nextP.id!==m.wid?'<div style="background:var(--felt-l);border:1px solid var(--felt);border-radius:var(--r);padding:10px 14px;width:100%;margin-bottom:14px;text-align:left;display:flex;align-items:center;gap:11px">'+kiAvatar(nextP.id,30)+'<div><div style="font-size:10px;font-weight:500;color:var(--felt-d);letter-spacing:.04em">VOLGENDE SPELER DIE AAN DE BEURT IS</div><div style="font-size:14px;font-weight:600;color:var(--ink);margin-top:1px">'+esc(nextP.name)+'</div></div></div>':'')+
+    '<div class="pocket-box" role="group" aria-labelledby="pocket-question">'+
+      '<p class="pocket-question" id="pocket-question">Heeft '+esc(m.wn)+' de winnende bal in een van de twee middenpockets gepot?</p>'+
+      '<div class="pocket-answers">'+
+        '<button type="button" class="pocket-choice" id="pocket-no" aria-pressed="'+(!m.midden)+'" onclick="toggleMidden(false)" '+(locked?'disabled':'')+'><strong>Nee</strong><small>Normale ELO-punten</small></button>'+
+        '<button type="button" class="pocket-choice" id="pocket-yes" aria-pressed="'+(!!m.midden)+'" onclick="toggleMidden(true)" '+(locked?'disabled':'')+'><strong>Ja</strong><small>Dubbele ELO-punten</small></button>'+
+      '</div>'+
     '</div>'+
-    (m.midden?'<div style="font-size:11px;color:var(--felt-d);font-weight:600;margin-top:8px;text-align:center">+'+m.d+' ELO (dubbel!)</div>':'')+
-    '</div>'+
-    '<div style="display:flex;gap:8px;width:100%"><button class="obtn" onclick="cancel()" style="flex:1">Annuleer</button><button class="btn" onclick="ok()" style="flex:2">Bevestig</button></div>'+
+    '<p class="save-notice">'+(S.saving?'Wedstrijd wordt veilig opgeslagen…':m.attempted?'Opslag nog niet bevestigd. Probeer dezelfde aanvraag opnieuw.':'ELO is indicatief; bij gelijktijdige wedstrijden geldt de actuele stand in de database.')+'</p>'+
+    '<div style="display:flex;gap:8px;width:100%"><button class="obtn" onclick="cancel()" '+(S.saving?'disabled':'')+' style="flex:1">Annuleer</button><button id="confirm-match" class="btn" onclick="ok()" '+(S.saving?'disabled aria-busy="true"':'')+' style="flex:2">'+(S.saving?'Opslaan…':m.attempted?'Opnieuw proberen':'Bevestig')+'</button></div>'+
     '</div>';
 }
 
@@ -1130,7 +1521,7 @@ function bQ(){
       html+='<div style="display:flex;align-items:center;gap:11px;padding:12px 14px;background:'+(isFirst?'var(--felt-l)':'var(--surface)')+';border-bottom:1px solid var(--line-2)">';
       html+='<div class="mono" style="width:18px;text-align:center;font-size:12px;font-weight:600;color:'+(isFirst?'var(--felt-d)':'var(--mute)')+';flex-shrink:0">'+(isFirst?'▶':(qi+1))+'</div>';
       html+=kiAvatar(qp.id,32);
-      html+='<div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500;color:var(--ink);letter-spacing:-.005em">'+qp.name+(isFirst?' <span class="qchip">Eerste munt</span>':'')+'</div>';
+      html+='<div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500;color:var(--ink);letter-spacing:-.005em">'+esc(qp.name)+(isFirst?' <span class="qchip">Eerste munt</span>':'')+'</div>';
       html+='<div class="mono" style="font-size:11px;color:var(--mute);margin-top:2px">ingelegd '+ts+'</div></div>';
       html+='<button onclick="removeQueue(this.dataset.qid)" data-qid="'+q.id+'" style="border:none;background:transparent;color:var(--mute);cursor:pointer;font-size:18px;padding:4px 6px;line-height:1;border-radius:var(--r-sm);flex-shrink:0">&#215;</button>';
       html+='</div>';
@@ -1153,7 +1544,7 @@ function buildQListHtml(players,inQueueIds){
     if(already){var aq2=getActiveQueue();for(var j=0;j<aq2.length;j++){if(aq2[j].speler_id===p.id){pos=j+1;break}}}
     html+='<div style="display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line-2)">';
     html+=kiAvatar(p.id,30);
-    html+='<div style="flex:1;font-size:14px;font-weight:500;color:var(--ink);letter-spacing:-.005em">'+p.name+(already?'<span class="mono" style="font-size:11px;color:var(--mute);font-weight:500"> &middot; #'+pos+'</span>':'')+'</div>';
+    html+='<div style="flex:1;font-size:14px;font-weight:500;color:var(--ink);letter-spacing:-.005em">'+esc(p.name)+(already?'<span class="mono" style="font-size:11px;color:var(--mute);font-weight:500"> &middot; #'+pos+'</span>':'')+'</div>';
     if(already)html+='<span style="font-size:11px;color:var(--mute);font-weight:500;flex-shrink:0">in rij</span>';
     else html+='<button onclick="addQueue(this.dataset.pid)" data-pid="'+p.id+'" style="background:var(--ink);color:#fff;border:none;border-radius:var(--r-sm);padding:6px 11px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0;-webkit-appearance:none;appearance:none;letter-spacing:.005em">Leg muntje</button>';
     html+='</div>';
@@ -1162,19 +1553,26 @@ function buildQListHtml(players,inQueueIds){
 }
 
 function bS(){
-  var act=active();
-  if(!act.length)return'<div class="empty">Nog geen wedstrijden gespeeld.</div>';
+  var year=S.rankYear||S.seasonYear,live=year===S.seasonYear;
+  var matches=seasonMatches(year),players=live?sorted():archivedPlayers(year);
+  var act=players.filter(function(p){return p.wins+p.losses>0});
+  var names=new Map(players.map(function(p){return [String(p.id),p]}));
+  function lookup(id){return names.get(String(id))}
+  var html=seasonHeading(true,year,matches.length);
+  if(!act.length)return html+'<div class="card empty">In '+year+' zijn geen wedstrijden gespeeld.</div>';
   var top=act[0];act.forEach(function(p){if(p.wins+p.losses>top.wins+top.losses)top=p});
-  var topStr=act.map(function(p){return{p:p,s:streak(p.id)}}).sort(function(a,b){return b.s-a.s})[0];
-  var mv=act.map(function(p){return{p:p,c:weekDelta(p.id)}}).filter(function(x){return x.c!==0}).sort(function(a,b){return b.c-a.c});
+  var topStr=act.map(function(p){return{p:p,s:streak(p.id,year)}}).sort(function(a,b){return b.s-a.s})[0];
+  var mv=act.map(function(p){return{p:p,c:weekDelta(p.id,year)}}).filter(function(x){return x.c!==0}).sort(function(a,b){return b.c-a.c});
   var topUp=mv[0],topDn=mv[mv.length-1];
-  var sp=S.players.slice().sort(function(a,b){return a.name.localeCompare(b.name)});
-  var p1=S.h1?find(S.h1):null,p2=S.h2?find(S.h2):null,hh=p1&&p2?h2h(p1.id,p2.id):null;
-  var html='<div class="lbl">Hoogtepunten</div><div class="sh-grid">';
-  if(topStr&&topStr.s>0)html+='<div class="sh"><div class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3-1-3 0-6 1-9z"/></svg></div><div><div style="font-size:11px;color:var(--mute);font-weight:500;letter-spacing:.02em">Langste winserie ooit</div><div style="font-size:14px;font-weight:600;color:var(--ink);margin-top:3px;letter-spacing:-.005em">'+topStr.p.name+'</div><div class="mono" style="font-size:12px;color:var(--mute);margin-top:2px">'+topStr.s+' op rij</div></div></div>';
-  html+='<div class="sh"><div class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div><div><div style="font-size:11px;color:var(--mute);font-weight:500;letter-spacing:.02em">Meest actief</div><div style="font-size:14px;font-weight:600;color:var(--ink);margin-top:3px;letter-spacing:-.005em">'+top.name+'</div><div class="mono" style="font-size:12px;color:var(--mute);margin-top:2px">'+(top.wins+top.losses)+' wedstrijden</div></div></div>';
-  if(topUp&&topUp.c>0)html+='<div class="sh"><div class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--pos)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg></div><div><div style="font-size:11px;color:var(--mute);font-weight:500;letter-spacing:.02em">Stijger van de week</div><div style="font-size:14px;font-weight:600;color:var(--ink);margin-top:3px;letter-spacing:-.005em">'+topUp.p.name+'</div><div class="mono" style="font-size:12px;color:var(--pos);margin-top:2px;font-weight:600">+'+topUp.c+' ELO &middot; 7d</div></div></div>';
-  if(topDn&&topDn.c<0)html+='<div class="sh"><div class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--neg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 7 9 13 13 9 21 17"/><polyline points="14 17 21 17 21 10"/></svg></div><div><div style="font-size:11px;color:var(--mute);font-weight:500;letter-spacing:.02em">Daler van de week</div><div style="font-size:14px;font-weight:600;color:var(--ink);margin-top:3px;letter-spacing:-.005em">'+topDn.p.name+'</div><div class="mono" style="font-size:12px;color:var(--neg);margin-top:2px;font-weight:600">'+topDn.c+' ELO &middot; 7d</div></div></div>';
+  var sp=players.slice().sort(function(a,b){return a.name.localeCompare(b.name)});
+  if(!lookup(S.h1))S.h1='';
+  if(!lookup(S.h2)||S.h1===S.h2)S.h2='';
+  var p1=lookup(S.h1),p2=lookup(S.h2),hh=p1&&p2?h2h(p1.id,p2.id,year):null;
+  html+='<div class="lbl">Hoogtepunten</div><div class="sh-grid">';
+  if(topStr&&topStr.s>0)html+='<div class="sh"><div class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3-1-3 0-6 1-9z"/></svg></div><div><div style="font-size:11px;color:var(--mute);font-weight:500;letter-spacing:.02em">Langste winserie dit seizoen</div><div style="font-size:14px;font-weight:600;color:var(--ink);margin-top:3px;letter-spacing:-.005em">'+esc(topStr.p.name)+'</div><div class="mono" style="font-size:12px;color:var(--mute);margin-top:2px">'+topStr.s+' op rij</div></div></div>';
+  html+='<div class="sh"><div class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div><div><div style="font-size:11px;color:var(--mute);font-weight:500;letter-spacing:.02em">Meest actief</div><div style="font-size:14px;font-weight:600;color:var(--ink);margin-top:3px;letter-spacing:-.005em">'+esc(top.name)+'</div><div class="mono" style="font-size:12px;color:var(--mute);margin-top:2px">'+(top.wins+top.losses)+' wedstrijden</div></div></div>';
+  if(topUp&&topUp.c>0)html+='<div class="sh"><div class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--pos)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg></div><div><div style="font-size:11px;color:var(--mute);font-weight:500;letter-spacing:.02em">'+(live?'Stijger van de week':'Stijger · 25–31 dec.')+'</div><div style="font-size:14px;font-weight:600;color:var(--ink);margin-top:3px;letter-spacing:-.005em">'+esc(topUp.p.name)+'</div><div class="mono" style="font-size:12px;color:var(--pos);margin-top:2px;font-weight:600">+'+topUp.c+' ELO &middot; 7d</div></div></div>';
+  if(topDn&&topDn.c<0)html+='<div class="sh"><div class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--neg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 7 9 13 13 9 21 17"/><polyline points="14 17 21 17 21 10"/></svg></div><div><div style="font-size:11px;color:var(--mute);font-weight:500;letter-spacing:.02em">'+(live?'Daler van de week':'Daler · 25–31 dec.')+'</div><div style="font-size:14px;font-weight:600;color:var(--ink);margin-top:3px;letter-spacing:-.005em">'+esc(topDn.p.name)+'</div><div class="mono" style="font-size:12px;color:var(--neg);margin-top:2px;font-weight:600">'+topDn.c+' ELO &middot; 7d</div></div></div>';
 
   // ── 4 extra hoogtepunten ────────────────────────────────
   // 1. Beste winratio (min 5 wedstrijden)
@@ -1184,24 +1582,24 @@ function bS(){
     var bPct=Math.round(bestRatio.wins/(bestRatio.wins+bestRatio.losses)*100);
     html+='<div class="sh"><div class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6.5 7 1-5 4.9 1.2 7L12 18l-6.2 3.4 1.2-7L2 9.5l7-1z"/></svg></div>'+
     '<div><div style="font-size:11px;color:var(--mute);font-weight:500;letter-spacing:.02em">Beste winratio</div>'+
-    '<div style="font-size:14px;font-weight:600;color:var(--ink);margin-top:3px;letter-spacing:-.005em">'+bestRatio.name+'</div>'+
+    '<div style="font-size:14px;font-weight:600;color:var(--ink);margin-top:3px;letter-spacing:-.005em">'+esc(bestRatio.name)+'</div>'+
     '<div class="mono" style="font-size:12px;color:var(--gold);margin-top:2px;font-weight:600">'+bPct+'% &middot; '+bestRatio.wins+'W /'+bestRatio.losses+'V</div>'+
     '</div></div>';
   }
   // 2. Grootste upset (hoogste ELO-delta bij een overwinning — underdog wint)
-  if(S.matches.length){
+  if(matches.length){
     var bigUpset=null;
-    S.matches.forEach(function(m){
+    matches.forEach(function(m){
       // delta hoog = underdog won (winner had lagere ELO)
       if(!bigUpset||m.d>bigUpset.d)bigUpset=m;
     });
     if(bigUpset){
-      var upW=find(bigUpset.wid),upL=find(bigUpset.lid);
-      var upDate=new Date(bigUpset.date).toLocaleDateString('nl-NL',{day:'numeric',month:'short'});
+      var upW=lookup(bigUpset.wid),upL=lookup(bigUpset.lid);
+      var upDate=dayFormatter.format(matchTime(bigUpset));
       if(upW&&upL){
         html+='<div class="sh"><div class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9b59b6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>'+
-        '<div><div style="font-size:11px;color:var(--mute);font-weight:500;letter-spacing:.02em">Grootste verrassing ooit</div>'+
-        '<div style="font-size:14px;font-weight:600;color:var(--ink);margin-top:3px;letter-spacing:-.005em">'+upW.name+' vs '+upL.name+'</div>'+
+        '<div><div style="font-size:11px;color:var(--mute);font-weight:500;letter-spacing:.02em">Grootste verrassing dit seizoen</div>'+
+        '<div style="font-size:14px;font-weight:600;color:var(--ink);margin-top:3px;letter-spacing:-.005em">'+esc(upW.name)+' vs '+esc(upL.name)+'</div>'+
         '<div class="mono" style="font-size:12px;color:#9b59b6;margin-top:2px;font-weight:600">+'+bigUpset.d+' ELO gewonnen &middot; '+upDate+'</div>'+
         '</div></div>';
       }
@@ -1210,48 +1608,49 @@ function bS(){
   // 3. Huidige actieve winserie (wie wint NU op rij)
   var curStreak=null,curMax=0;
   act.forEach(function(p){
-    var ms=S.matches.filter(function(m){return m.wid===p.id||m.lid===p.id}).sort(function(a,b){return new Date(b.date)-new Date(a.date)});
+    var ms=playerSeasonMatches(p.id,year);
     var cur=0;
     for(var i=0;i<ms.length;i++){if(ms[i].wid===p.id)cur++;else break;}
     if(cur>curMax){curMax=cur;curStreak=p;}
   });
   if(curStreak&&curMax>1){
     html+='<div class="sh"><div class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--pos)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6l.01 0"/><path d="M3 12l.01 0"/><path d="M3 18l.01 0"/></svg></div>'+
-    '<div><div style="font-size:11px;color:var(--mute);font-weight:500;letter-spacing:.02em">Huidige winserie</div>'+
-    '<div style="font-size:14px;font-weight:600;color:var(--ink);margin-top:3px;letter-spacing:-.005em">'+curStreak.name+'</div>'+
-    '<div class="mono" style="font-size:12px;color:var(--pos);margin-top:2px;font-weight:600">'+curMax+' op rij &middot; nu actief</div>'+
+    '<div><div style="font-size:11px;color:var(--mute);font-weight:500;letter-spacing:.02em">'+(live?'Huidige winserie':'Winserie bij jaarafsluiting')+'</div>'+
+    '<div style="font-size:14px;font-weight:600;color:var(--ink);margin-top:3px;letter-spacing:-.005em">'+esc(curStreak.name)+'</div>'+
+    '<div class="mono" style="font-size:12px;color:var(--pos);margin-top:2px;font-weight:600">'+curMax+' op rij</div>'+
     '</div></div>';
   }
   // 4. Meeste overwinningen totaal
   var mostWins=act.reduce(function(a,b){return a.wins>=b.wins?a:b});
   html+='<div class="sh"><div class="si"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--felt)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg></div>'+
   '<div><div style="font-size:11px;color:var(--mute);font-weight:500;letter-spacing:.02em">Meeste overwinningen</div>'+
-  '<div style="font-size:14px;font-weight:600;color:var(--ink);margin-top:3px;letter-spacing:-.005em">'+mostWins.name+'</div>'+
+  '<div style="font-size:14px;font-weight:600;color:var(--ink);margin-top:3px;letter-spacing:-.005em">'+esc(mostWins.name)+'</div>'+
   '<div class="mono" style="font-size:12px;color:var(--felt);margin-top:2px;font-weight:600">'+mostWins.wins+' gewonnen wedstrijden</div>'+
   '</div></div>';
 
   html+='</div><div class="div"></div><div class="lbl">Laatste 10 wedstrijden</div><div class="card" style="padding:4px 14px">';
-  var last10=S.matches.slice(0,10);
-  if(last10.length){last10.forEach(function(m){var w=find(m.wid),l=find(m.lid),ds=new Date(m.date).toLocaleDateString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});html+='<div class="mi"><div><div style="font-size:13px;color:var(--ink);font-weight:400"><strong style="font-weight:700">'+(w?w.name:'?')+'</strong> <span style="color:var(--mute);font-weight:400">vs</span> '+(l?l.name:'?')+'</div><div class="mono" style="font-size:11px;color:var(--mute);margin-top:2px">'+ds+' &middot; +'+m.d+'</div></div><span class="badge bw">won</span></div>'})}
+  var last10=matches.slice(0,10);
+  if(last10.length){last10.forEach(function(m){var w=lookup(m.wid),l=lookup(m.lid),ds=dateTimeFormatter.format(matchTime(m));html+='<div class="mi"><div><div style="font-size:13px;color:var(--ink);font-weight:400"><strong style="font-weight:700">'+(w?esc(w.name):'?')+'</strong> <span style="color:var(--mute);font-weight:400">vs</span> '+(l?esc(l.name):'?')+'</div><div class="mono" style="font-size:11px;color:var(--mute);margin-top:2px">'+ds+' &middot; +'+m.d+'</div></div><span class="badge bw">won</span></div>'})}
   else html+='<div class="empty" style="padding:12px 0">Nog geen wedstrijden</div>';
-  html+='</div><div class="div"></div><div class="lbl">Head-to-head</div><div class="card"><div style="display:flex;gap:10px;margin-bottom:14px">';
-  html+='<div style="flex:1"><div class="plbl">Speler 1</div><select onchange="S.h1=this.value;render()"><option value="">Kies</option>'+sp.map(function(p){return'<option value="'+p.id+'"'+(S.h1===p.id?' selected':'')+'>'+p.name+'</option>'}).join('')+'</select></div>';
-  html+='<div style="flex:1"><div class="plbl">Speler 2</div><select onchange="S.h2=this.value;render()"><option value="">Kies</option>'+sp.filter(function(p){return p.id!==S.h1}).map(function(p){return'<option value="'+p.id+'"'+(S.h2===p.id?' selected':'')+'>'+p.name+'</option>'}).join('')+'</select></div>';
+  html+='</div><div class="div"></div><div class="lbl">Head-to-head</div><div class="card duel"><div style="display:flex;gap:10px;margin-bottom:14px">';
+  html+='<div style="flex:1"><div class="plbl">Speler 1</div><select aria-label="Speler 1" onchange="S.h1=this.value;render()"><option value="">Kies</option>'+sp.map(function(p){return'<option value="'+p.id+'"'+(S.h1===p.id?' selected':'')+'>'+esc(p.name)+'</option>'}).join('')+'</select></div>';
+  html+='<div style="flex:1"><div class="plbl">Speler 2</div><select aria-label="Speler 2" onchange="S.h2=this.value;render()"><option value="">Kies</option>'+sp.filter(function(p){return p.id!==S.h1}).map(function(p){return'<option value="'+p.id+'"'+(S.h2===p.id?' selected':'')+'>'+esc(p.name)+'</option>'}).join('')+'</select></div>';
   html+='</div>';
   if(hh&&hh.t>0){
     var pct=Math.round(hh.aw/hh.t*100);
-    html+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><span style="font-size:12px;font-weight:500;color:var(--ink);flex-shrink:0">'+p1.name+'</span><div style="flex:1;height:6px;border-radius:3px;overflow:hidden;background:var(--line);display:flex"><div style="width:'+pct+'%;background:var(--ink)"></div><div style="width:'+(100-pct)+'%;background:var(--line-2)"></div></div><span style="font-size:12px;font-weight:500;color:var(--mute);flex-shrink:0">'+p2.name+'</span></div>';
+    html+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><span class="duel-name">'+esc(p1.name)+'</span><div class="duel-bar"><div style="width:'+pct+'%;background:var(--ink)"></div><div style="width:'+(100-pct)+'%;background:var(--felt)"></div></div><span class="duel-name">'+esc(p2.name)+'</span></div>';
     html+='<div class="mono" style="text-align:center;font-size:28px;font-weight:600;color:var(--ink);letter-spacing:-.02em">'+hh.aw+' &ndash; '+hh.bw+'</div><div style="text-align:center;font-size:11px;color:var(--mute);margin-bottom:12px">'+hh.t+' wedstrijd'+(hh.t!==1?'en':'')+'</div>';
-    hh.ms.forEach(function(m){var won=m.wid===p1.id,d=new Date(m.date).toLocaleDateString('nl-NL',{day:'numeric',month:'short'});html+='<div class="mi"><div><div style="font-size:13px;color:var(--ink);font-weight:500">'+(won?p1.name:p2.name)+' won</div><div class="mono" style="font-size:11px;color:var(--mute);margin-top:2px">'+d+'</div></div><span class="badge '+(won?'bw':'bl')+'">'+(won?p1.name:p2.name)+'</span></div>';});
-  }else if(hh)html+='<div style="font-size:13px;color:var(--mute);text-align:center;padding:10px">Nog nooit tegen elkaar gespeeld</div>';
+    hh.ms.forEach(function(m){var won=m.wid===p1.id,d=dayFormatter.format(matchTime(m));html+='<div class="mi"><div><div style="font-size:13px;color:var(--ink);font-weight:500">'+esc(won?p1.name:p2.name)+' won</div><div class="mono" style="font-size:11px;color:var(--mute);margin-top:2px">'+d+'</div></div><span class="badge '+(won?'bw':'bl')+'">'+esc(won?p1.name:p2.name)+'</span></div>';});
+  }else if(hh)html+='<div style="font-size:13px;color:var(--mute);text-align:center;padding:10px">Geen onderlinge wedstrijden in '+year+'</div>';
   else html+='<div style="font-size:13px;color:var(--mute);text-align:center;padding:10px">Selecteer twee spelers</div>';
 
-  // ── Pijler klassement ──────────────────────────────────────
+  // ── Klassement per pijler ──────────────────────────────────────
+  html+='</div>';
   var pColors={'Omgeving':'#2ecc71','Tender':'#3498db','Tendermanagement':'#9b59b6','Projectbeheersing':'#e67e22','Projectmanagement':'#e74c3c','Asset':'#1abc9c','Staf':'#f39c12'};
   var pNames=['Omgeving','Tender','Tendermanagement','Projectbeheersing','Projectmanagement','Asset','Staf'];
   var pijlerStats={};
   pNames.forEach(function(pl){pijlerStats[pl]={wins:0,losses:0,elo:0,count:0,players:[]};});
-  S.players.forEach(function(p){
+  act.forEach(function(p){
     if(!p.pijler||!pijlerStats[p.pijler])return;
     var ps=pijlerStats[p.pijler];
     ps.wins+=p.wins;ps.losses+=p.losses;ps.elo+=p.elo;ps.count++;ps.players.push(p);
@@ -1262,14 +1661,14 @@ function bS(){
     return{name:pl,avgElo:Math.round(ps.elo/ps.count),wins:ps.wins,losses:ps.losses,count:ps.count,
       pct:(ps.wins+ps.losses)?Math.round(ps.wins/(ps.wins+ps.losses)*100):0,players:ps.players};
   }).sort(function(a,b){return b.avgElo-a.avgElo});
-  html+='<div class="div"></div><div class="lbl">Pijler klassement</div>';
+  html+='<div class="div"></div><div class="lbl">Klassement per pijler</div>';
   if(pijlerRanking.length===0){
-    html+='<div class="empty" style="padding:16px 0">Wijs spelers een kennispijler toe<br>via hun profiel</div>';
+    html+='<div class="empty" style="padding:16px 0">Geen actieve spelers met een kennispijler in '+year+'</div>';
   } else {
     pijlerRanking.forEach(function(pl,i){
       var col=pColors[pl.name]||'#888';
       var pos=i+1;
-      var medal=pos===1?'&#127947;':pos===2?'&#129352;':pos===3?'&#129353;':'';
+      var medal=pos===1?'&#127942;':pos===2?'&#129352;':pos===3?'&#129353;':'';
       var isOpen=S.expandedPijler===pl.name;
       // Header — klikbaar
       html+='<div class="pijler-expand" onclick="S.expandedPijler='+(isOpen?'null':"'"+pl.name+"'")+';render()">';
@@ -1294,7 +1693,7 @@ function bS(){
           html+='<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line-2)">';
           html+='<div style="font-size:12px;font-weight:600;color:var(--mute);width:18px;text-align:right;flex-shrink:0">'+(pi+1)+'</div>';
           html+=kiAvatar(pp.id,28);
-          html+='<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+pp.name+'</div>';
+          html+='<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(pp.name)+'</div>';
           html+='<div style="font-size:11px;color:var(--mute)">'+pp.wins+'W &middot; '+pp.losses+'V</div></div>';
           html+='<div style="font-size:13px;font-weight:700;color:'+col+'">'+pp.elo+'</div>';
           html+='</div>';
@@ -1305,50 +1704,108 @@ function bS(){
     });
   }
 
-  html+='</div>';return html;
+  return html;
 }
 
+// ── Complete player archive ──────────────────────────────────
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function matchYear(m){if(m.year!=null)return String(m.year);if(!matchYears.has(m))matchYears.set(m,yearFormatter.format(matchTime(m)));return matchYears.get(m)}
+function playerMatches(pid){return indexedMatches().byPlayer.get(String(pid))||emptyMatches}
+function signedDelta(m,pid){return m.wid===pid?m.d:-(m.loserDelta==null?m.d:m.loserDelta)}
+function historyYear(pm){
+  var current=String(S.seasonYear),years=Array.from(new Set([current].concat(S.closedYears.map(String),pm.map(matchYear)))).sort().reverse();
+  if(!S.histYear||(S.histYear!=='all'&&years.indexOf(S.histYear)<0))S.histYear=current;
+  return {years:years,selected:S.histYear};
+}
+function setHistory(key,value){
+  S[key]=value;S.histPage=1;
+  if(key==='histYear')S.histOpponent='all';
+  refreshHistory();
+}
+function historyPage(n){S.histPage=n;refreshHistory();var el=document.getElementById('history-list-start');if(el)el.scrollIntoView({block:'start',behavior:motionAllowed()?'smooth':'instant'})}
+function refreshHistory(){var p=find(S.selP)||seasonPlayer(S.selP,S.histYear)||S.archive.find(function(a){return a.id===String(S.selP)}),el=document.getElementById('history-panel');if(p&&el){el.innerHTML=buildHistory(p);if(S.histYear!==lastMotion.history){enterContent(el);drawTrend(el);lastMotion.history=S.histYear}}}
+function buildHistory(p){
+  var pm=playerMatches(p.id),yr=historyYear(pm),year=yr.selected;
+  var season=year==='all'?pm:playerSeasonMatches(p.id,year);
+  var wins=season.filter(function(m){return m.wid===p.id}).length,losses=season.length-wins;
+  var snapshot=year==='all'?null:seasonPlayer(p.id,year);
+  var eloDelta=season.reduce(function(n,m){return n+signedDelta(m,p.id)},0);
+  var oppIds=Array.from(new Set(season.map(function(m){return m.wid===p.id?m.lid:m.wid})));
+  var opponents=oppIds.map(function(id){var op=find(id);return{id:id,name:op?op.name:'Onbekende speler'}}).sort(function(a,b){return a.name.localeCompare(b.name,'nl')});
+  var filtered=season.filter(function(m){var won=m.wid===p.id;return (S.histResult==='all'||(S.histResult==='win'&&won)||(S.histResult==='loss'&&!won))&&(S.histOpponent==='all'||(won?m.lid:m.wid)===S.histOpponent)});
+  var pageSize=50,pages=Math.max(1,Math.ceil(filtered.length/pageSize));S.histPage=Math.max(1,Math.min(pages,S.histPage));
+  var start=(S.histPage-1)*pageSize,rows=filtered.slice(start,start+pageSize);
+  var html='<section class="history-card"><div class="history-head"><div><h2>Wedstrijdhistorie</h2><p>'+pm.length+' geregistreerde wedstrijden</p></div><label class="history-year"><span>Seizoen</span><select aria-label="Seizoen" onchange="setHistory(\'histYear\',this.value)">';
+  if(!yr.years.length){var emptyYear=yearFormatter.format(Date.now());html+='<option value="'+emptyYear+'"'+(year===emptyYear?' selected':'')+'>'+emptyYear+'</option>'}
+  yr.years.forEach(function(y){html+='<option value="'+y+'"'+(year===y?' selected':'')+'>'+y+'</option>'});
+  html+='<option value="all"'+(year==='all'?' selected':'')+'>Alle jaren</option></select></label></div>';
+  html+='<div class="season-grid"><div><span>Gespeeld</span><strong>'+season.length+'</strong></div><div><span>Gewonnen</span><strong class="positive">'+wins+'</strong></div><div><span>Verloren</span><strong class="negative">'+losses+'</strong></div><div><span>ELO-mutatie</span><strong class="'+(eloDelta>=0?'positive':'negative')+'">'+(eloDelta>0?'+':'')+eloDelta+'</strong></div></div>';
+  if(season.length)html+='<div class="season-form"><span>'+Math.round(wins/season.length*100)+'% winst</span><div class="win-track" aria-hidden="true"><i style="width:'+wins/season.length*100+'%"></i></div></div>';
+  if(snapshot){html+='<div class="season-rating"><span>'+(Number(year)===S.seasonYear?'Actuele ELO':'Eind-ELO · '+year)+'</span><strong>'+snapshot.elo+'</strong></div>';if(season.length!==snapshot.wins+snapshot.losses)html+='<p class="history-note">De geregistreerde wedstrijden ('+season.length+') wijken af van de stand ('+(snapshot.wins+snapshot.losses)+'). De oorspronkelijke eindstand blijft ongewijzigd.</p>';}
+  html+='</section>'+eloChart(p.id,year)+'<section class="history-card history-list" id="history-list-start"><div class="history-head"><div><h2>Alle wedstrijden</h2><p>Nieuwste eerst · '+filtered.length+' resultaten</p></div></div>';
+  html+='<div class="history-filters"><div class="result-tabs" role="group" aria-label="Filter op resultaat">';
+  [['all','Alles'],['win','Gewonnen'],['loss','Verloren']].forEach(function(t){html+='<button type="button" class="'+(S.histResult===t[0]?'selected':'')+'" aria-pressed="'+(S.histResult===t[0])+'" onclick="setHistory(\'histResult\',\''+t[0]+'\')">'+t[1]+'</button>'});
+  html+='</div><label class="opponent-filter"><span>Tegenstander</span><select aria-label="Tegenstander" onchange="setHistory(\'histOpponent\',this.value)"><option value="all">Alle tegenstanders</option>';
+  opponents.forEach(function(op){html+='<option value="'+esc(op.id)+'"'+(S.histOpponent===op.id?' selected':'')+'>'+esc(op.name)+'</option>'});
+  html+='</select></label></div>';
+  if(!rows.length)html+='<div class="empty">'+(pm.length?'Geen wedstrijden met deze filters.':'Nog geen wedstrijden gespeeld.')+'</div>';
+  var lastMonth='';
+  rows.forEach(function(m){
+    var won=m.wid===p.id,opp=find(won?m.lid:m.wid),date=matchTime(m),month=monthFormatter.format(date);
+    if(month!==lastMonth){html+='<h3 class="history-month">'+esc(month)+'</h3>';lastMonth=month}
+    var day=shortDayFormatter.format(date),time=timeFormatter.format(date);
+    html+='<div class="history-row"><div class="match-letter '+(won?'win':'loss')+'" aria-label="'+(won?'Gewonnen':'Verloren')+'">'+(won?'W':'V')+'</div><div class="match-info">'+(opp?'<button class="opponent-link" data-pid="'+esc(opp.id)+'" onclick="goP(this.dataset.pid)">'+esc(opp.name)+'</button>':'<strong>Onbekende speler</strong>')+'<span>'+esc(day)+' · '+esc(time)+(m.midden?' · Middenpocket':'')+'</span></div><div class="match-outcome"><span class="'+(won?'positive':'negative')+'">'+(won?'+':'−')+Math.abs(signedDelta(m,p.id))+' ELO</span><small>'+(won?'Gewonnen':'Verloren')+'</small></div></div>';
+  });
+  if(filtered.length)html+='<div class="history-pagination"><span>'+(start+1)+'–'+(start+rows.length)+' van '+filtered.length+'</span><div><button type="button" '+(S.histPage<=1?'disabled':'')+' onclick="historyPage('+(S.histPage-1)+')" aria-label="Vorige pagina">‹</button><span>'+S.histPage+' / '+pages+'</span><button type="button" '+(S.histPage>=pages?'disabled':'')+' onclick="historyPage('+(S.histPage+1)+')" aria-label="Volgende pagina">›</button></div></div>';
+  return html+'</section>';
+}
 function bP(){
   if(S.selP){
-    var p=find(S.selP);if(!p){S.selP=null;return bP()}
-    var s=sorted(),r=0;for(var i=0;i<s.length;i++){if(s[i].id===p.id){r=i+1;break}}
+    var p=find(S.selP);if(!p){var archived=seasonPlayer(S.selP,S.histYear);if(archived)return '<button class="back" onclick="go(\'k\')">← Terug</button><div class="card"><h2>'+esc(archived.name)+'</h2><p>Bevroren profiel · '+S.histYear+'</p><strong>'+archived.elo+' ELO</strong></div><div id="history-panel">'+buildHistory(archived)+'</div>';S.selP=null;return bP()}
+    var s=active(),r=0;for(var i=0;i<s.length;i++){if(s[i].id===p.id){r=i+1;break}}
     var tot=p.wins+p.losses,pct=tot?Math.round(p.wins/tot*100):0;
-    var pm=S.matches.filter(function(m){return m.wid===p.id||m.lid===p.id}).slice(0,10),str=streak(p.id);
+    var str=streak(p.id);
     var inQ=getActiveQueue().filter(function(q){return q.speler_id===p.id});
     var qPos=-1;if(inQ.length){var aqAll=getActiveQueue();for(var qi3=0;qi3<aqAll.length;qi3++){if(aqAll[qi3].speler_id===p.id){qPos=qi3+1;break}}}
     var photo=getPhoto(p.id);
-    var html='<button class="back" onclick="S.selP=null;render()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>Terug</button>';
+    var html='<button class="back" onclick="if(!S.renaming){S.selP=null;S.renameId=null;render();document.getElementById(\'mc\').scrollTop=0}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>Terug</button>';
     // Profile card
-    html+='<div class="card" style="display:flex;align-items:center;gap:14px;margin-bottom:10px">';
+    html+='<div class="profile-layout"><div class="profile-side"><div class="card profile-identity" style="display:flex;align-items:center;gap:14px;margin-bottom:12px">';
     html+='<div onclick="uploadPhoto(\''+p.id+'\')" style="position:relative;cursor:pointer;flex-shrink:0">';
-    if(photo)html+='<img src="'+photo+'" style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid var(--bor);display:block" alt="">';
+    if(photo)html+='<img loading="lazy" decoding="async" src="'+esc(photo)+'" style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid var(--bor);display:block" alt="">';
     else html+='<div style="width:80px;height:80px;border-radius:50%;background:#f0ece6;border:2px dashed var(--bor);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="var(--mid)" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span style="font-size:9px;color:var(--mid);font-weight:600">foto</span></div>';
     html+='<div style="position:absolute;bottom:0;right:0;width:18px;height:18px;background:var(--o);border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff"><svg viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="white" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>';
     html+='</div>';
     html+='<input type="file" id="photo-inp-'+p.id+'" accept="image/*" style="display:none" onchange="handlePhotoUpload(this,\''+p.id+'\')">';
-    html+='<div style="flex:1"><div style="font-size:17px;font-weight:700;color:var(--n)">'+p.name+'</div><div style="font-size:12px;color:var(--mid);margin-top:2px">Rang #'+r+' van '+S.players.length+'</div>';
+    html+='<div style="flex:1"><div style="font-size:17px;font-weight:700;color:var(--n)">'+esc(p.name)+'</div><div style="font-size:12px;color:var(--mid);margin-top:2px">'+(r?'Rang '+S.seasonYear+' #'+r+' van '+s.length:'Nog niet gespeeld in '+S.seasonYear)+'</div>';
+    html+='<button type="button" class="rename-link" onclick="editPlayerName(\''+p.id+'\')">Naam wijzigen</button>';
     if(photo)html+='<div onclick="removePhoto(\''+p.id+'\')" style="font-size:10px;color:var(--mid);cursor:pointer;margin-top:3px;font-weight:600">&#10005; foto verwijderen</div>';
     html+='</div>';
     html+='<button class="dbtn" onclick="delP(\''+p.id+'\')">Verwijder</button>';
     html+='</div>';
+    if(S.renameId===p.id){
+      html+='<form class="card rename-card" onsubmit="event.preventDefault();savePlayerName(\''+p.id+'\')"><label for="rename-input">Spelersnaam</label><input id="rename-input" type="text" maxlength="60" required autocomplete="off" value="'+esc(S.renameDraft)+'" oninput="S.renameDraft=this.value" '+(S.renaming?'disabled':'')+'><div class="rename-actions"><button type="button" class="obtn" onclick="cancelRename()" '+(S.renaming?'disabled':'')+'>Annuleren</button><button type="submit" class="btn btn-dark" '+(S.renaming?'disabled':'')+'>'+(S.renaming?'Opslaan…':'Opslaan')+'</button></div></form>';
+    }
     // Queue status / button
     if(inQ.length){
       html+='<div style="display:flex;align-items:center;gap:8px;background:var(--gl);border:1.5px solid var(--gd);border-radius:var(--rad);padding:10px 14px;margin-bottom:10px">';
       html+='<span style="font-size:18px">&#129689;</span>';
       html+='<div style="flex:1"><div style="font-size:13px;font-weight:700;color:var(--gd)">'+(qPos===1?'Aan de beurt!':'#'+qPos+' in de wachtrij')+'</div>';
-      html+='<div style="font-size:11px;color:var(--gd);opacity:.8">'+p.name+' staat klaar om te spelen</div></div>';
+      html+='<div style="font-size:11px;color:var(--gd);opacity:.8">'+esc(p.name)+' staat klaar om te spelen</div></div>';
       html+='<button onclick="removeQueue(this.dataset.qid)" data-qid="'+inQ[0].id+'" style="border:none;background:rgba(0,0,0,.08);color:var(--gd);cursor:pointer;font-size:11px;padding:5px 10px;border-radius:7px;font-family:inherit;font-weight:700;-webkit-appearance:none;appearance:none">Verwijder</button>';
       html+='</div>';
     } else {
       html+='<button onclick="addQueueAndBack(\''+p.id+'\')" class="btn btn-dark" style="margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:8px"><span style="font-size:16px">&#129689;</span> Leg muntje</button>';
     }
     // Stats
+    html+='<button type="button" class="jump-history" onclick="document.getElementById(\'history-panel\').scrollIntoView({block:\'start\'})">Bekijk wedstrijdhistorie <span aria-hidden="true">↓</span></button>';
+    html+='<h2 class="section-heading">Seizoensstatistieken '+S.seasonYear+'</h2>';
     html+='<div class="sg"><div class="sb"><div style="font-size:22px;font-weight:800;color:var(--o)">'+p.elo+'</div><div style="font-size:10px;color:var(--mid);margin-top:3px;font-weight:700;text-transform:uppercase">ELO</div></div>';
-    html+='<div class="sb"><div style="font-size:22px;font-weight:800;color:#1a5c35">'+p.wins+'</div><div style="font-size:10px;color:var(--mid);margin-top:3px;font-weight:700;text-transform:uppercase">Gewon.</div></div>';
+    html+='<div class="sb"><div style="font-size:22px;font-weight:800;color:#1a5c35">'+p.wins+'</div><div style="font-size:10px;color:var(--mid);margin-top:3px;font-weight:700;text-transform:uppercase">Gewonnen</div></div>';
     html+='<div class="sb"><div style="font-size:22px;font-weight:800;color:#c0392b">'+p.losses+'</div><div style="font-size:10px;color:var(--mid);margin-top:3px;font-weight:700;text-transform:uppercase">Verloren</div></div></div>';
     html+='<div class="sg"><div class="sb"><div style="font-size:22px;font-weight:800;color:var(--n)">'+tot+'</div><div style="font-size:10px;color:var(--mid);margin-top:3px;font-weight:700;text-transform:uppercase">Gespeeld</div></div>';
     html+='<div class="sb"><div style="font-size:22px;font-weight:800;color:var(--n)">'+pct+'%</div><div style="font-size:10px;color:var(--mid);margin-top:3px;font-weight:700;text-transform:uppercase">Winratio</div></div>';
-    html+='<div class="sb"><div style="font-size:22px;font-weight:800;color:var(--n)">'+str+'</div><div style="font-size:10px;color:var(--mid);margin-top:3px;font-weight:700;text-transform:uppercase">Serie</div></div></div>';
+    html+='<div class="sb"><div style="font-size:22px;font-weight:800;color:var(--n)">'+str+'</div><div style="font-size:10px;color:var(--mid);margin-top:3px;font-weight:700;text-transform:uppercase">Beste serie</div></div></div>';
     // Pijler selector — dropdown
     var PC={'Omgeving':'#2ecc71','Tender':'#3498db','Tendermanagement':'#9b59b6','Projectbeheersing':'#e67e22','Projectmanagement':'#e74c3c','Asset':'#1abc9c','Staf':'#f39c12'};
     var PIJLERS=['Omgeving','Tender','Tendermanagement','Projectbeheersing','Projectmanagement','Asset','Staf'];
@@ -1362,10 +1819,7 @@ function bP(){
     PIJLERS.forEach(function(pl){html+='<option value="'+pl+'"'+(p.pijler===pl?' selected':'')+'>'+pl+'</option>';});
     html+='</select>';
     html+='</div></div><div class="div"></div>';
-    html+=eloChart(p.id);
-    html+='<div class="lbl" style="margin-top:4px">Wedstrijdhistorie</div>';
-    if(pm.length)pm.forEach(function(m){var won=m.wid===p.id,opp=find(won?m.lid:m.wid),d=new Date(m.date).toLocaleDateString('nl-NL',{day:'numeric',month:'short'});html+='<div class="mi"><div><div style="font-size:13px;color:var(--n);font-weight:600">vs '+(opp?opp.name:'?')+'</div><div style="font-size:11px;color:var(--mid);margin-top:2px">'+d+' &middot; '+(won?'+':'-')+m.d+' ELO</div></div><span class="badge '+(won?'bw':'bl')+'">'+(won?'Gewon.':'Verlor.')+'</span></div>';});
-    else html+='<div class="empty">Nog geen wedstrijden</div>';
+    html+='</div><div id="history-panel" class="profile-main">'+buildHistory(p)+'</div></div>';
     return html;
   }
   var s2=sorted(),a=S.players.slice().sort(function(x,y){return x.name.localeCompare(y.name)});
@@ -1377,8 +1831,8 @@ function bP(){
     var t2=p.wins+p.losses;
     var pijlerChip2=p.pijler?'<span style="display:inline-block;padding:1px 6px;border-radius:10px;font-size:10px;font-weight:700;color:#fff;background:'+({"Omgeving":"#2ecc71","Tender":"#3498db","Tendermanagement":"#9b59b6","Projectbeheersing":"#e67e22","Projectmanagement":"#e74c3c","Asset":"#1abc9c","Staf":"#f39c12"}[p.pijler]||'#888')+';margin-left:4px">'+p.pijler+'</span>':'';
     var photo2=getPhoto(p.id);
-    var av2=photo2?'<img src="'+photo2+'" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:1.5px solid var(--bor);flex-shrink:0;display:block" alt="">':'<div class="av" style="width:42px;height:42px;font-size:14px">'+ini(p.name)+'</div>';
-    return'<div class="pi pi-lg" onclick="goP(\''+p.id+'\')">'+av2+'<div class="rii"><div class="rname">'+p.name+pijlerChip2+'</div><div class="rsub">#'+r2+' &middot; '+p.wins+'W '+p.losses+'V'+(t2?'':' &middot; inactief')+'</div></div><div class="elo">'+p.elo+'</div></div>';
+    var av2=photo2?'<img loading="lazy" decoding="async" src="'+esc(photo2)+'" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:1.5px solid var(--bor);flex-shrink:0;display:block" alt="">':'<div class="av" style="width:42px;height:42px;font-size:14px">'+esc(ini(p.name))+'</div>';
+    return'<div class="pi pi-lg" onclick="goP(\''+p.id+'\')">'+av2+'<div class="rii"><div class="rname">'+esc(p.name)+pijlerChip2+'</div><div class="rsub">#'+r2+' &middot; '+p.wins+'W '+p.losses+'V'+(t2?'':' &middot; inactief')+'</div></div><div class="elo">'+p.elo+'</div></div>';
   }).join('')+'</div>';
   return html2;
 }
@@ -1422,8 +1876,8 @@ async function loadPhotoUrls(){
 
 function getPhoto(pid){
   // Try Supabase cache first, then localStorage fallback
-  if(_photoCache[pid]) return _photoCache[pid];
-  try{return localStorage.getItem('photo_'+pid)}catch(e){return null}
+  if(Object.prototype.hasOwnProperty.call(_photoCache,pid))return _photoCache[pid];
+  try{var cached=localStorage.getItem('photo_'+pid);_photoCache[pid]=cached||null;return cached}catch(e){return null}
 }
 
 function uploadPhoto(pid){
@@ -1478,8 +1932,116 @@ async function removePhoto(pid){
 }
 
 // ── Render ────────────────────────────────────────────────────
+// Only animate deliberate navigation and selection changes. Live refreshes stay still.
+var lastMotion={};
+function motionAllowed(){
+  return typeof window!=='undefined'&&typeof window.matchMedia==='function'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+function playMotion(node,frames,ms,delay,easing){
+  if(!node||typeof node.animate!=='function')return;
+  try{return node.animate(frames,{duration:ms,delay:delay||0,easing:easing||'cubic-bezier(.22,.75,.24,1)',fill:'backwards'})}catch(_){}
+}
+function drawTrend(root){
+  if(!motionAllowed()||!root.querySelector)return;
+  var line=root.querySelector('.trend-path');
+  playMotion(line,[{strokeDasharray:'1 1',strokeDashoffset:'1'},{strokeDasharray:'1 1',strokeDashoffset:'0'}],570);
+  playMotion(root.querySelector('.win-track i'),[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],380);
+}
+// Keep the header and navigation still. A new transition replaces the previous one.
+function enterContent(node){
+  if(!node)return;
+  if(node._entryMotion){node._entryMotion.cancel();node._entryMotion=null}
+  if(!motionAllowed())return;
+  var motion=playMotion(node,[
+    {opacity:0,transform:'translateY(12px)'},
+    {opacity:1,transform:'translateY(0)'}
+  ],215,0,'cubic-bezier(.18,.76,.26,1)');
+  if(motion){
+    node._entryMotion=motion;
+    motion.onfinish=function(){if(node._entryMotion===motion)node._entryMotion=null};
+  }
+}
+var rowObserver=null;
+function resetRows(){
+  if(rowObserver){rowObserver.disconnect();rowObserver=null}
+}
+function slideRows(root,selector){
+  var rows=root.querySelectorAll(selector);
+  function slide(row,i,later){
+    playMotion(row,[
+      {opacity:later ? .55 : 0,transform:later?'translateX(-10px)':'translateX(-22px)'},
+      {opacity:1,transform:'translateX(0)'}
+    ],later?180:265,Math.min(i*31,186));
+  }
+  // Start the first screen immediately. Animate later rows once, as they approach the viewport.
+  var first=14;
+  for(var i=0;i<Math.min(rows.length,first);i++)slide(rows[i],i,false);
+  if(rows.length<=first||typeof window.IntersectionObserver!=='function')return;
+  rowObserver=new window.IntersectionObserver(function(entries,observer){
+    if(rowObserver!==observer)return;
+    if(!motionAllowed()){resetRows();return}
+    var index=0;
+    entries.forEach(function(entry){
+      if(!entry.isIntersecting)return;
+      observer.unobserve(entry.target);
+      slide(entry.target,index++,true);
+    });
+  },{root:root,rootMargin:'0px 0px 45px 0px'});
+  for(var j=first;j<rows.length;j++)rowObserver.observe(rows[j]);
+}
+
+function animatePage(root,year){
+  resetRows();
+  var prev=lastMotion,now={key:S.view+'|'+(S.selP||'')+'|'+S.step,view:S.view,year:year,history:S.histYear,pillar:S.expandedPijler,group:S.kView,duel:S.h1+'|'+S.h2};
+  lastMotion=now;
+  if(!motionAllowed()||!root.querySelector)return;
+  var changed=prev.key!==now.key,season=prev.year!==year;
+  function one(sel){return root.querySelector(sel)}
+  function rise(sel,limit){
+    var nodes=root.querySelectorAll(sel);
+    for(var i=0;i<Math.min(nodes.length,limit);i++){
+      playMotion(nodes[i],[{opacity:.42,transform:'translateY(8px)'},{opacity:1,transform:'none'}],230,Math.min(i*23,128));
+    }
+  }
+  if(changed||season){
+    enterContent(root);
+    playMotion(one('.league-count strong'),[{opacity:.3,transform:'translateY(7px)'},{opacity:1,transform:'none'}],260,35);
+    if(season)playMotion(one('.hero-year'),[{transform:'translateY(-6px)',opacity:.45},{transform:'none',opacity:1}],220);
+    // Local coordinates are scaled with the whole shot. At contact all centres
+    // are 34px apart, so the two object balls split as the cue ball rebounds.
+    if(one('.break-shot')){
+      playMotion(one('.cue-ball'),[
+        {transform:'translateX(-22px) rotate(-112deg)'},
+        {transform:'translateX(12px) rotate(3deg)',offset:.43},
+        {transform:'translateX(2px) rotate(-29deg)',offset:.75},
+        {transform:'translateX(0) rotate(-36deg)'}
+      ],780,0,'linear');
+      playMotion(one('.black-ball'),[{transform:'translate(-22.55px,5px) rotate(-72deg)'},{transform:'none'}],440,335);
+      playMotion(one('.stripe-ball'),[{transform:'translate(-34.55px,-13px) rotate(-131deg)'},{transform:'none'}],540,335);
+    }
+    if(S.view==='s')rise('.sh-grid .sh',8);
+    if(S.view==='p'&&!S.selP)slideRows(root,'#plist>.pi');
+    if(S.view==='p'&&S.selP)drawTrend(root);
+    if(changed)playMotion(document.querySelector('.top .eight'),[{transform:'translateX(-4px) rotate(-105deg)'},{transform:'translateX(1px) rotate(9deg)',offset:.74},{transform:'none'}],390);
+    if(changed)playMotion(document.querySelector('.nav .nb.a svg'),[{transform:'scale(.85)'},{transform:'scale(1.12)',offset:.55},{transform:'none'}],230);
+  }
+  var switchGroup=S.view==='k'&&prev.group!==now.group;
+  if(S.view==='k'&&(changed||season||switchGroup)){
+    if(now.group==='pijlers'&&one('.pillar-card'))rise('.pillar-card',8);
+    else slideRows(root,'.kcols>.ki,.kcols>.pi');
+  }
+  if(now.pillar&&(changed||season||switchGroup||prev.pillar!==now.pillar)){
+    slideRows(root,'.pijler-players>div,.pillar-roster>div');
+  }
+  if(S.view==='s'&&(changed||season||prev.duel!==now.duel)){
+    playMotion(one('.duel-bar'),[{transform:'scaleX(.1)'},{transform:'none'}],330);
+  }
+}
+
 function render(){
-  var ct=document.getElementById('ct');if(ct)ct.textContent=S.matches.length?S.matches.length+'x':'';
+  var displayYear=(S.view==='s'||S.view==='k')?(S.rankYear||S.seasonYear):S.seasonYear;
+  var ct=document.getElementById('ct'),count=seasonMatches(displayYear).length;
+  if(ct)ct.textContent=displayYear+' · '+count+(count===1?' wedstrijd':' wedstrijden');
   var f=document.getElementById('fab');if(f)f.style.background=S.view==='w'?'var(--gd)':'var(--g)';
   ['k','q','s','p'].forEach(function(x){var e=document.getElementById('n'+x);if(e){var c=e.className.replace(/\ba\b/g,'').trim();e.className=c+(S.view===x?' a':'')}});
   var qLen=getActiveQueue().length;
@@ -1492,6 +2054,7 @@ function render(){
   else if(S.view==='w')c.innerHTML=S.step==='confirm'?bConf():bW();
   else if(S.view==='s')c.innerHTML=bS();
   else c.innerHTML=bP();
+  animatePage(c,displayYear);
 }
 
 // ── Init ──────────────────────────────────────────────────────
@@ -1501,13 +2064,17 @@ async function init(){
     document.getElementById('cfg').style.display='flex';return;
   }
   try{
-    db=_sb.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    if(!window.supabase)throw new Error('Controleer je internetverbinding en probeer het opnieuw.');
+    db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    var season=await db.rpc('dpi_season_info');if(season.error)throw new Error(season.error.code==='PGRST202'?'Installeer eerst de SQL-seizoensupdate.':String(season.error.message||season.error));applySeasonInfo(season.data);
     await dbSeed();
     await dbLoad();
     await Promise.all([dbLoadQueue(), loadPhotoUrls()]);
     setupRealtime();
-    hideLoad();
+    setInterval(function(){if(!S.saving&&!S.renaming&&S.step!=='confirm'&&!S.srch&&yearFormatter.format(Date.now())!==String(S.seasonYear))scheduleCompetitionRefresh();},30000);
+    restorePending();
     render();
+    hideLoad();
   // Context badge
   var ctx=window.__ctx||{};
   var ctxEl=document.getElementById('ctx-badge');
@@ -1518,11 +2085,13 @@ async function init(){
   }catch(e){
     var msg='Onbekende fout';
     try{msg=e&&e.message?String(e.message):String(e)}catch(_){}
-    document.getElementById('loading').querySelector('p').textContent='Fout: '+msg;
+    var loader=document.getElementById('loading');
+    loader.classList.add('failed');
+    loader.querySelector('p').textContent='Laden mislukt. '+msg;
     console.error('Init error:',e);
   }
 }
-init();
+document.addEventListener('DOMContentLoaded',init,{once:true});
 </script>
 </body>
 </html>
